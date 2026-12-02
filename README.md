@@ -98,7 +98,7 @@ stays on the preview origin and excludes Markdown/text downloads from page navig
 It does not test external destinations or video playback. Random exploration complements
 the deterministic contract tests; a short run does not guarantee visiting every page.
 
-Traces and screenshots go to ignored `test-results/bombadil/{desktop,mobile}/`.
+Traces, with embedded screenshots, go to ignored `test-results/bombadil/{desktop,mobile}`.
 To inspect a failed run, use `npx bombadil browser inspect test-results/bombadil/mobile`.
 CI runs unit tests and browser tests separately, uploads browser output even on failure,
 and requires both before deployment.
