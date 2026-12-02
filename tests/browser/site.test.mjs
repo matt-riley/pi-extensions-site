@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -16,6 +16,7 @@ const specification = path.join(root, "tests/bombadil/site.mjs");
 let temporary, server, origin;
 
 beforeAll(async () => {
+  await mkdir(path.join(root, "test-results/bombadil"), { recursive: true });
   temporary = await mkdtemp(path.join(tmpdir(), "pi-site-browser-"));
   await build({ out: temporary }); // Use content.lock, just like the production build.
   server = createServer(sirv(temporary));
@@ -48,9 +49,12 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["mobile", 375, 812
       throw new Error(`Bombadil ${name} failed. Inspect ${output}\n${error.stdout ?? ""}\n${error.stderr ?? ""}`, { cause: error });
     }
     // Require a recorded exploration, so a successful no-op cannot pass the suite.
-    const trace = (await readFile(path.join(output, "trace.jsonl"), "utf8"))
-      .trim().split("\n").map((line) => JSON.parse(line));
-    expect(trace.some((record) => record.action !== null)).toBe(true);
-    expect(trace.flatMap((record) => record.violations)).toEqual([]);
+    // 0.8.0 writes a binary trace file; JSONL comes from `bombadil trace --json`.
+    const { stdout } = await run(process.execPath, [cli, "trace", "--json", output], {
+      cwd: root, maxBuffer: 10 * 1024 * 1024,
+    });
+    const trace = stdout.trim().split("\n").map((line) => JSON.parse(line));
+    expect(trace.some((record) => record.metadata.action !== null)).toBe(true);
+    expect(trace.flatMap((record) => record.metadata.violations)).toEqual([]);
   }, 125_000);
 }
