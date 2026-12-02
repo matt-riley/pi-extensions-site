@@ -26,5 +26,8 @@
     "@types/react": "19.2.2",
     "typescript": "7.0.2",
     "wrangler": "4.156.2"
+  },
+  "overrides": {
+    "ws": ">=8.23.0"
   }
 }
