@@ -14,30 +14,22 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const input = process.argv[2];
+const resume = process.argv[3] === "--resume";
 if (!input) throw new Error("usage: run.mjs <scene-name-or-page-folder>");
 const pageFolder = input.includes("/") ? path.resolve(input) : null;
 const name = pageFolder ? path.basename(pageFolder) : input;
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error(`invalid scene name: ${name}`);
 const sceneFile = pageFolder ? path.join(pageFolder, "scene.mjs") : path.join(import.meta.dirname, `${name}.mjs`);
 const scene = (await import(pathToFileURL(sceneFile).href)).default;
+if (resume && !scene.resumeSteps) throw new Error(name + " does not define a resumed take");
 
 const root =
   process.env.PI_EXTENSIONS_DIR ?? path.join(homedir(), ".pi/agent/extensions/pi-extensions");
 // A short, fixed path: guardrail prints the repository path in its dialog, on camera.
 const fixture = path.join("/tmp/pi-video", name);
-await rm(fixture, { recursive: true, force: true });
+if (!resume) await rm(fixture, { recursive: true, force: true });
 const cwd = path.join(fixture, scene.workspace ?? "app");
 const agent = path.join(fixture, "agent");
-await mkdir(cwd, { recursive: true });
-await mkdir(path.join(agent, "bin"), { recursive: true });
-// Offline pi warns on screen when it cannot find fd; reuse the copy your own pi downloaded.
-const fd = path.join(homedir(), ".pi/agent/bin/fd");
-if (existsSync(fd)) await symlink(fd, path.join(agent, "bin/fd"));
-for (const [name, script] of Object.entries(scene.commands ?? {})) {
-  if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`invalid fixture command: ${name}`);
-  await writeFile(path.join(agent, "bin", name), script, { mode: 0o755, flag: "wx" });
-}
-
 async function seedFiles(files) {
   for (const [file, content] of Object.entries(files)) {
     const destination = path.join(cwd, file);
@@ -45,8 +37,20 @@ async function seedFiles(files) {
     await writeFile(destination, content);
   }
 }
-// Seed the workspace and commit it, so the scene starts from a clean tree.
-await seedFiles(scene.files);
+if (!resume) {
+  await mkdir(cwd, { recursive: true });
+  await mkdir(path.join(agent, "bin"), { recursive: true });
+  // Offline pi warns on screen when it cannot find fd; reuse the copy your own pi downloaded.
+  const fd = path.join(homedir(), ".pi/agent/bin/fd");
+  if (existsSync(fd)) await symlink(fd, path.join(agent, "bin/fd"));
+  for (const [name, script] of Object.entries(scene.commands ?? {})) {
+    if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`invalid fixture command: ${name}`);
+    await writeFile(path.join(agent, "bin", name), script, { mode: 0o755, flag: "wx" });
+  }
+
+  // Seed the workspace and commit it, so the scene starts from a clean tree.
+  await seedFiles(scene.files);
+}
 // Fixed identity and dates make every commit hash reproducible, so a scripted reply can name the
 // SHA a real push produced (the ship shot does).
 const GIT_ENV = {
@@ -62,30 +66,32 @@ const git = (args, date = GIT_ENV.GIT_AUTHOR_DATE) =>
     stdio: "ignore",
     env: { ...process.env, ...GIT_ENV, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
   });
-git(["init", "-q", "-b", "main"]);
-git(["add", "."]);
-git(["commit", "-qm", "init"]);
-if (scene.nextCommit) {
-  await seedFiles(scene.nextCommit.files);
+if (!resume) {
+  git(["init", "-q", "-b", "main"]);
   git(["add", "."]);
-  git(["commit", "-qm", scene.nextCommit.message], "2026-11-17T10:00:00Z");
+  git(["commit", "-qm", "init"]);
+  if (scene.nextCommit) {
+    await seedFiles(scene.nextCommit.files);
+    git(["add", "."]);
+    git(["commit", "-qm", scene.nextCommit.message], "2026-11-17T10:00:00Z");
+  }
+  // remote: "bare" gives origin a local bare repository so a push really lands, offline.
+  if (scene.remote === "bare") {
+    const bare = path.join(fixture, "remote.git");
+    execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare], { stdio: "ignore" });
+    git(["remote", "add", "origin", bare]);
+    git(["push", "-q", "origin", "main"]);
+  } else {
+    git(["remote", "add", "origin", "https://example.invalid/demo/greet.git"]);
+  }
+  // dirty: files written after the commit, the uncommitted work a later shot picks up.
+  await seedFiles(scene.dirty ?? {});
+  if (scene.staged?.length) git(["add", "--", ...scene.staged]);
 }
-// remote: "bare" gives origin a local bare repository so a push really lands, offline.
-if (scene.remote === "bare") {
-  const bare = path.join(fixture, "remote.git");
-  execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare], { stdio: "ignore" });
-  git(["remote", "add", "origin", bare]);
-  git(["push", "-q", "origin", "main"]);
-} else {
-  git(["remote", "add", "origin", "https://example.invalid/demo/greet.git"]);
-}
-// dirty: files written after the commit, the uncommitted work a later shot picks up.
-await seedFiles(scene.dirty ?? {});
-if (scene.staged?.length) git(["add", "--", ...scene.staged]);
 
 // The scripted model: each request takes the next step. A step is either a list of tool calls or
 // reply text, streamed in small chunks so it reads like a live model rather than appearing whole.
-const steps = [...scene.steps];
+const steps = [...(resume ? scene.resumeSteps : scene.steps)];
 const children = [scene.child, ...(scene.children ?? [])].filter(Boolean)
   .map(({ task, steps }) => ({ task, steps: [...steps] }));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -210,6 +216,7 @@ const pi = spawn(
   "pi",
   [
     "--offline",
+    ...(resume ? ["--continue"] : []),
     "--no-extensions",
     "--no-mcp",
     ...(scene.toolSearch ? ["-e", "builtin:tool-search"] : []),
@@ -260,7 +267,17 @@ const pi = spawn(
     },
   },
 );
-const code = await new Promise((resolve) => pi.once("exit", resolve));
+const interrupt = scene.interruptWhen && !resume
+  ? setInterval(() => {
+    if (existsSync(path.join(cwd, scene.interruptWhen))) pi.kill("SIGKILL");
+  }, 50)
+  : undefined;
+const { code, signal } = await new Promise((resolve) => pi.once("exit", (code, signal) => resolve({ code, signal })));
+clearInterval(interrupt);
 server.close();
-await rm(fixture, { recursive: true, force: true });
+if (scene.interruptWhen && !resume && signal === "SIGKILL") {
+  console.log("The demo Pi process was interrupted.");
+} else {
+  await rm(fixture, { recursive: true, force: true });
+}
 process.exit(code ?? 0);

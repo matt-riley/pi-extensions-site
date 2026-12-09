@@ -50,6 +50,10 @@ const recordingFile = `${staticFolder}/recording.json`;
 const hiddenFile = `${staticFolder}/scene.hidden.json`;
 await rm(recordingFile, { force: true });
 await rm(hiddenFile, { force: true });
+if (pagePath === "guides/getting-started") {
+  const setup = execFileSync(process.execPath, [path.join(folder, "setup.mjs")], { encoding: "utf8" });
+  await writeFile("/tmp/pi-video/getting-started.env", setup);
+}
 run("vhs", [tape]);
 const { cues } = await writeCues(tape);
 

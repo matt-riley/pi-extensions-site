@@ -1,0 +1,41 @@
+{
+  "title": "Budget",
+  "line": "Pause before another tool runs after a cap is reached.",
+  "terminalTitle": "pi — greet",
+  "beats": [
+    {
+      "cue": "cap",
+      "caption": "Set a per-run cap with `/budget --max-turns 1`."
+    },
+    {
+      "cue": "start",
+      "caption": "Start a task that needs more than one tool turn."
+    },
+    {
+      "cue": "pause",
+      "caption": "The next tool waits for your decision."
+    },
+    {
+      "cue": "stop",
+      "caption": "Choose Stop here to block that tool call."
+    }
+  ],
+  "takeaway": {
+    "title": "Choose when to stop",
+    "line": "Set a cap, then decide when Pi pauses."
+  },
+  "narration": {
+    "title": {
+      "text": "Budget lets you put a limit on how far an agent run can go.",
+      "generation_id": "0oRBhiCm04fmNK7kkWRj"
+    },
+    "scene": {
+      "text": "Set a turn cap with slash budget, then give the agent a task. When it reaches the cap and asks to run another tool, Pi pauses. You can raise the cap, allow this run to continue, or stop before the tool runs.",
+      "generation_id": "51r36zF5P2FGtsSXEIUi"
+    },
+    "takeaway": {
+      "text": "Set a cap for the work you’re doing. When Pi pauses, you decide what happens next.",
+      "generation_id": "V3GulsjXpTKgdLbsy3Ud"
+    }
+  }
+}

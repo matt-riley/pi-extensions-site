@@ -17,7 +17,13 @@ export function videoEntry(manifest, url) {
 }
 
 export function videoSourcePath(page) {
-  return page.url.startsWith("/prompts/") ? page.source : path.posix.dirname(page.source);
+  return page.url === "/getting-started/" || page.url.startsWith("/prompts/")
+    ? page.source
+    : path.posix.dirname(page.source);
+}
+
+export function videoUsesSourceIds(url) {
+  return url === "/getting-started/" || url.startsWith("/prompts/") || url.startsWith("/skills/");
 }
 
 export async function readVideoManifest(root = SITE_ROOT) {
@@ -82,14 +88,14 @@ export async function validateVideoManifest(manifest, pageUrls, { root = SITE_RO
     if (!object(entry.recorded) || typeof entry.recorded.content_sha !== "string" || !SHA.test(entry.recorded.content_sha)) {
       fail(`${page}: recorded.content_sha must be a 40-character git SHA`);
     }
-    if (page.startsWith("/prompts/") || page.startsWith("/skills/")) {
+    if (videoUsesSourceIds(page)) {
       const sources = entry.recorded.sources;
       if (!object(sources) || Object.keys(sources).length === 0 ||
           Object.entries(sources).some(([file, sha]) => (
-            !/^(?:prompts\/[a-z0-9-]+\.md|\.agents\/skills\/[a-z0-9-]+)$/.test(file) ||
+            !(page === "/getting-started/" ? file === "README.md" : /^(?:prompts\/[a-z0-9-]+\.md|\.agents\/skills\/[a-z0-9-]+)$/.test(file)) ||
             typeof sha !== "string" || !SHA.test(sha)
           ))) {
-        fail(`${page}: recorded.sources must map prompt files and skill directories to git object IDs`);
+        fail(`${page}: recorded.sources must map the page source to a git object ID`);
       }
       continue;
     }

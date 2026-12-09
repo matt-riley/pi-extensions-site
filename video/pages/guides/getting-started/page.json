@@ -1,0 +1,45 @@
+{
+  "title": "Getting started",
+  "line": "Install the collection and verify it in Pi.",
+  "terminalTitle": "Shell → pi",
+  "beats": [
+    {
+      "cue": "clone",
+      "caption": "Clone the whole collection into Pi’s extensions directory."
+    },
+    {
+      "cue": "install",
+      "caption": "Install the collection’s dependencies from its folder."
+    },
+    {
+      "cue": "reload",
+      "caption": "Reload Pi so it picks up the collection."
+    },
+    {
+      "cue": "verify",
+      "caption": "Run `/plan` and look for the Plan Mode status."
+    },
+    {
+      "cue": "exit",
+      "caption": "Run `/plan exit` to leave Plan Mode."
+    }
+  ],
+  "takeaway": {
+    "title": "Check one extension",
+    "line": "Look for the Plan Mode response after `/reload`."
+  },
+  "narration": {
+    "title": {
+      "text": "Here’s how to add the extension collection to Pi and check that it loaded.",
+      "generation_id": "ca53qEzKhqgDXnWFyhSP"
+    },
+    "scene": {
+      "text": "Clone the collection into Pi’s agent extensions directory, then run npm install there. At the Pi prompt, type slash reload. Run slash plan to see Plan Mode switch on, and use slash plan exit when you’re done.",
+      "generation_id": "RoGdFS428KRitgWXkj8D"
+    },
+    "takeaway": {
+      "text": "Once a collection command responds, you’re ready to choose an extension or try the full workflow.",
+      "generation_id": "fuGA1veglGhyIK2kESPL"
+    }
+  }
+}
