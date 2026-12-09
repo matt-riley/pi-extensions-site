@@ -16,7 +16,7 @@ const exec = promisify(execFile);
 const executeDefault = (binary, args) => exec(binary, args, { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
 
 export async function publishVideo({
-  root = SITE_ROOT, pageUrl, master, shareWith, contentDir = process.env.PI_EXTENSIONS_SOURCE,
+  root = SITE_ROOT, pageUrl, master, shareWith, visualRefresh = false, contentDir = process.env.PI_EXTENSIONS_SOURCE,
   execute = executeDefault, fetch = globalThis.fetch, log = () => {},
 } = {}) {
   if (pageUrl !== "/" && !/^\/(?:[a-z0-9-]+\/)+$/.test(pageUrl ?? "")) {
@@ -60,6 +60,10 @@ export async function publishVideo({
     if (manifest.videos[pageUrl]?.shared_from) {
       throw new Error(`publish the canonical video at ${manifest.videos[pageUrl].shared_from}`);
     }
+    const previous = manifest.videos[pageUrl];
+    if (visualRefresh && (!previous || shareWith)) {
+      throw new Error("--visual-refresh requires a published video and its existing page links");
+    }
     if (shareWith && (!pageUrl.startsWith("/prompts/") ||
         !model.skills.some((page) => page.url === shareWith) ||
         (manifest.videos[shareWith] && manifest.videos[shareWith].shared_from !== pageUrl))) {
@@ -69,28 +73,36 @@ export async function publishVideo({
       .filter(([, entry]) => entry.shared_from === pageUrl).map(([url]) => url);
     if (shareWith && !aliases.includes(shareWith)) aliases.push(shareWith);
 
-    const recorded = { content_sha: contentSha };
-    if (pageUrl === "/") {
-      recorded.package_tree = null;
-    } else if (pageUrl.startsWith("/extensions/")) {
-      recorded.package_tree = await git(["-C", contentDir, "rev-parse", `${contentSha}:${videoSourcePath(byUrl.get(pageUrl))}`]);
-    } else if (pageUrl.startsWith("/prompts/") || pageUrl.startsWith("/skills/")) {
-      recorded.sources = {};
-      for (const url of [pageUrl, ...aliases]) {
-        const source = videoSourcePath(byUrl.get(url));
-        recorded.sources[source] = await git(["-C", contentDir, "rev-parse", `${contentSha}:${source}`]);
+    const recorded = visualRefresh ? previous.recorded : { content_sha: contentSha };
+    if (!visualRefresh) {
+      if (pageUrl === "/") {
+        recorded.package_tree = null;
+      } else if (pageUrl.startsWith("/extensions/")) {
+        recorded.package_tree = await git(["-C", contentDir, "rev-parse", `${contentSha}:${videoSourcePath(byUrl.get(pageUrl))}`]);
+      } else if (pageUrl.startsWith("/prompts/") || pageUrl.startsWith("/skills/")) {
+        recorded.sources = {};
+        for (const url of [pageUrl, ...aliases]) {
+          const source = videoSourcePath(byUrl.get(url));
+          recorded.sources[source] = await git(["-C", contentDir, "rev-parse", `${contentSha}:${source}`]);
+        }
+      } else {
+        throw new Error("guide publishing awaits its source-provenance decision");
       }
-    } else {
-      throw new Error("guide publishing awaits its source-provenance decision");
     }
     const prefix = `videos/${name}/`;
     const probe = await execute("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "json", masterFile]);
     const seconds = Number(JSON.parse(probe.stdout).format?.duration);
+    if (visualRefresh && !(Math.abs(seconds - previous.seconds) < 1 / 30)) {
+      throw new Error("--visual-refresh must preserve the published running time");
+    }
     const entry = { captions: `video/captions/${name}.en.vtt`, seconds, recorded };
     const assets = [];
+    const webmSpeed = visualRefresh
+      ? ["-deadline", "realtime", "-cpu-used", "5", "-threads", "4"]
+      : ["-deadline", "good", "-cpu-used", "2"];
     const encodes = [
-      ["webm", "webm", "video/webm", ["-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-c:a", "libopus", "-b:a", "96k"]],
-      ["mp4", "mp4", "video/mp4", ["-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]],
+      ["webm", "webm", "video/webm", ["-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-row-mt", "1", ...webmSpeed, "-c:a", "libopus", "-b:a", "96k"]],
+      ["mp4", "mp4", "video/mp4", ["-c:v", "libx264", "-preset", visualRefresh ? "fast" : "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]],
       ["poster", "jpg", "image/jpeg", ["-frames:v", "1", "-q:v", "3"]],
     ];
     const posterSecond = pageUrl === "/" ? "13.2" : "1";
@@ -133,7 +145,9 @@ export async function publishVideo({
     }
     const stagedCaptions = path.join(stagedRoot, entry.captions);
     await mkdir(path.dirname(stagedCaptions), { recursive: true });
-    if (pageUrl === "/") {
+    if (visualRefresh) {
+      await copyFile(path.join(root, previous.captions), stagedCaptions);
+    } else if (pageUrl === "/") {
       await execute(process.execPath, [path.join(videoDir, "scripts/captions.ts"), stagedCaptions]);
     } else {
       await copyFile(masterFile.replace(/\.[^.]+$/, ".en.vtt"), stagedCaptions);
@@ -193,14 +207,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   process.on("SIGINT", cancel);
   process.on("SIGTERM", cancel);
   try {
+    const refreshIndex = args.indexOf("--visual-refresh");
+    if (refreshIndex !== -1) args.splice(refreshIndex, 1);
     const shareIndex = args.indexOf("--share-with");
     const shareWith = shareIndex === -1 ? undefined : args.splice(shareIndex, 2)[1];
     if (args.length < 1 || args.length > 2 || (shareIndex !== -1 && !shareWith) ||
         args.some((arg) => arg.startsWith("--"))) {
-      throw new Error("Usage: npm run publish -- <page-url> [master.mp4] [--share-with <skill-url>]");
+      throw new Error("Usage: npm run publish -- <page-url> [master.mp4] [--share-with <skill-url> | --visual-refresh]");
     }
     const result = await publishVideo({
-      pageUrl: args[0], master: args[1], shareWith, log: console.log,
+      pageUrl: args[0], master: args[1], shareWith, visualRefresh: refreshIndex !== -1, log: console.log,
       execute: (binary, argv) => exec(binary, argv, {
         encoding: "utf8", maxBuffer: 8 * 1024 * 1024, timeout: 30 * 60 * 1000,
         signal: controller.signal,

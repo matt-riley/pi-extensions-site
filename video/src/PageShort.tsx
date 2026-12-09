@@ -1,6 +1,8 @@
-import { Audio, Sequence, Series, getStaticFiles, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, Series, getStaticFiles, staticFile, useVideoConfig } from "remotion";
 import { TitleCard } from "./Cards";
 import { Terminal } from "./Terminal";
+import { VideoFonts } from "./VideoFonts";
+import { theme } from "./theme";
 import { sec, VO_LEAD } from "./timeline";
 import { pageTimeline, SCRIPTED_NOTE, type Props, type Recording } from "./page-timeline";
 
@@ -26,23 +28,31 @@ function Narration({ voice }: { voice?: Recording["voice"]["title"] }) {
 export function PageShort({ pagePath, page, recording }: Props) {
   const { fps } = useVideoConfig();
   if (!recording) {
-    return <TitleCard kicker="pi-extensions" title={page.title} line={`Run npm run page -- ${pagePath} to record this scene.`} />;
+    return (
+      <AbsoluteFill style={{ background: theme.paper }}>
+        <VideoFonts />
+        <TitleCard kicker="pi-extensions" title={page.title} line={`Run npm run page -- ${pagePath} to record this scene.`} />
+      </AbsoluteFill>
+    );
   }
   const { clip, title, scene, takeaway } = pageTimeline({ pagePath, page, recording });
   return (
-    <Series>
-      <Series.Sequence name="Title" durationInFrames={title} premountFor={fps}>
-        <TitleCard kicker="pi-extensions" title={page.title} line={page.line} note={SCRIPTED_NOTE} />
-        <Narration voice={recording.voice.title} />
-      </Series.Sequence>
-      <Series.Sequence name="Terminal demo" durationInFrames={scene} premountFor={fps}>
-        <Terminal clip={clip} frames={scene} />
-        <Narration voice={recording.voice.scene} />
-      </Series.Sequence>
-      <Series.Sequence name="Takeaway" durationInFrames={takeaway} premountFor={fps}>
-        <TitleCard kicker="pi-extensions.mattriley.tools" title={page.takeaway.title} line={page.takeaway.line} />
-        <Narration voice={recording.voice.takeaway} />
-      </Series.Sequence>
-    </Series>
+    <AbsoluteFill style={{ background: theme.paper }}>
+      <VideoFonts />
+      <Series>
+        <Series.Sequence name="Title" durationInFrames={title} premountFor={fps}>
+          <TitleCard kicker="pi-extensions" title={page.title} line={page.line} note={SCRIPTED_NOTE} />
+          <Narration voice={recording.voice.title} />
+        </Series.Sequence>
+        <Series.Sequence name="Terminal demo" durationInFrames={scene} premountFor={fps}>
+          <Terminal clip={clip} frames={scene} />
+          <Narration voice={recording.voice.scene} />
+        </Series.Sequence>
+        <Series.Sequence name="Takeaway" durationInFrames={takeaway} premountFor={fps}>
+          <TitleCard kicker="pi-extensions.mattriley.tools" title={page.takeaway.title} line={page.takeaway.line} />
+          <Narration voice={recording.voice.takeaway} />
+        </Series.Sequence>
+      </Series>
+    </AbsoluteFill>
   );
 }

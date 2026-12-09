@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Aside, Beat, Chip, Clip } from "./scenes";
-import { theme } from "./theme";
+import { halftone, theme } from "./theme";
 
 const FULL_W = 1440; // the clip's width inside the window frame
 const NARROW_W = 1080; // while an aside card is on screen
@@ -56,67 +56,67 @@ export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
   const cam = camera(clip, t, fps, left, scale, aside);
 
   return (
-    <AbsoluteFill style={{ background: theme.night, fontFamily: theme.sans, opacity: exit }}>
+    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(0, 131, 138, 0.21)")}`, fontFamily: theme.sans, opacity: exit }}>
       <AbsoluteFill style={{ transformOrigin: cam.origin, transform: cam.transform }}>
-      <div
-        style={{
-          position: "absolute",
-          left,
-          top: 40,
-          width,
-          borderRadius: 14,
-          overflow: "hidden",
-          border: `1px solid ${theme.termBorder}`,
-          boxShadow: "0 30px 80px -20px rgb(0 0 0 / 0.7)",
-          transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + enter * 0.04})`,
-          opacity: enter,
-        }}
-      >
         <div
           style={{
-            height: BAR,
-            background: "#1a1d22",
-            display: "flex",
-            alignItems: "center",
-            padding: "0 18px",
-            gap: 9,
+            position: "absolute",
+            left,
+            top: 40,
+            width,
+            overflow: "hidden",
+            border: `2px solid ${theme.ink}`,
+            boxShadow: `10px 10px 0 ${theme.teal}`,
+            transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + enter * 0.04})`,
+            opacity: enter,
           }}
         >
-          {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
-            <div key={c} style={{ width: 13, height: 13, borderRadius: 7, background: c }} />
-          ))}
           <div
             style={{
-              flex: 1,
-              textAlign: "center",
-              color: theme.termMuted,
-              font: `500 18px ${theme.mono}`,
-              marginRight: 60,
+              height: BAR,
+              background: theme.paperSoft,
+              borderBottom: `2px solid ${theme.ink}`,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 18px",
+              gap: 9,
             }}
           >
-            {clip.title}
+            {[theme.orange, theme.violet, theme.teal].map((c) => (
+              <div key={c} style={{ width: 13, height: 13, background: c }} />
+            ))}
+            <div
+              style={{
+                flex: 1,
+                textAlign: "center",
+                color: theme.ink,
+                font: `600 22px ${theme.mono}`,
+                marginRight: 60,
+              }}
+            >
+              {clip.title}
+            </div>
+          </div>
+          <div style={{ position: "relative", height, background: theme.term }}>
+            <OffthreadVideo
+              src={staticFile(clip.src)}
+              trimBefore={Math.round((clip.start ?? 0) * fps)}
+              style={{ width, height, display: "block" }}
+            />
+            {clip.beats.map((beat) =>
+              beat.highlight ? (
+                <Highlight
+                  key={beat.cue}
+                  beat={beat}
+                  t={t}
+                  start={at(beat)}
+                  next={Math.min(nextCue(clip, beat), at(beat) + (beat.hold ?? Infinity))}
+                  scale={scale}
+                />
+              ) : null,
+            )}
           </div>
         </div>
-        <div style={{ position: "relative", height, background: theme.term }}>
-          <OffthreadVideo
-            src={staticFile(clip.src)}
-            trimBefore={Math.round((clip.start ?? 0) * fps)}
-            style={{ width, height, display: "block" }}
-          />
-          {clip.beats.map((beat) =>
-            beat.highlight ? (
-              <Highlight
-                key={beat.cue}
-                beat={beat}
-                t={t}
-                start={at(beat)}
-                next={Math.min(nextCue(clip, beat), at(beat) + (beat.hold ?? Infinity))}
-                scale={scale}
-              />
-            ) : null,
-          )}
-        </div>
-      </div>
       </AbsoluteFill>
       {clip.aside ? <AsideCard aside={clip.aside} open={aside} /> : null}
       <Chips chips={chips.map((beat) => ({ chip: beat.chip!, start: at(beat) }))} t={t} />
@@ -170,7 +170,7 @@ function nextCue(clip: Clip, beat: Beat) {
   return next ? (clip.cues[next.cue] ?? clip.duration) : clip.duration + 10;
 }
 
-/** An amber box that draws around the region for the length of its beat, dimming the rest. */
+/** An orange box that draws around the region for the length of its beat, dimming the rest. */
 function Highlight({
   beat,
   t,
@@ -205,9 +205,8 @@ function Highlight({
         top: r.y * scale - pad,
         width: r.w * scale + pad * 2,
         height: r.h * scale + pad * 2,
-        border: `3px solid ${theme.amber}`,
-        borderRadius: 10,
-        boxShadow: `0 0 0 4000px rgb(12 13 15 / ${0.45 * grow * fade}), 0 0 30px rgb(255 176 0 / 0.35)`,
+        border: `3px solid ${theme.orange}`,
+        boxShadow: `0 0 0 4000px rgb(12 13 15 / ${0.45 * grow * fade})`,
         transform: `scale(${1.04 - grow * 0.04})`,
         opacity: Math.min(grow, fade),
       }}
@@ -229,19 +228,19 @@ function AsideCard({ aside, open }: { aside: Aside; open: number }) {
         top: 70,
         width: 680,
         padding: "34px 38px",
-        borderRadius: 14,
+        border: `2px solid ${theme.ink}`,
         background: theme.paper,
         color: theme.ink,
-        boxShadow: "0 30px 80px -20px rgb(0 0 0 / 0.8)",
+        boxShadow: `10px 10px 0 ${theme.violet}`,
         opacity: open,
         transform: `translateX(${(1 - open) * 120}px)`,
       }}
     >
-      <div style={{ font: `600 22px ${theme.mono}`, color: theme.rust, letterSpacing: 1 }}>
+      <div style={{ font: `600 22px ${theme.mono}`, color: theme.violetDeep, letterSpacing: 1 }}>
         {aside.kicker}
       </div>
-      <div style={{ height: 3, width: 90, background: theme.rust, margin: "16px 0 22px" }} />
-      <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1, marginBottom: 22 }}>
+      <div style={{ height: 3, width: 90, background: theme.violetDeep, margin: "16px 0 22px" }} />
+      <div style={{ fontFamily: theme.display, fontSize: 40, fontWeight: 800, letterSpacing: -1, marginBottom: 22 }}>
         {aside.title}
       </div>
       <div
@@ -249,9 +248,8 @@ function AsideCard({ aside, open }: { aside: Aside; open: number }) {
           font: `400 21px/1.5 ${theme.mono}`,
           color: theme.ink,
           background: theme.paperSoft,
-          borderLeft: `4px solid ${theme.rust}`,
+          borderLeft: `4px solid ${theme.violetDeep}`,
           padding: "18px 20px",
-          borderRadius: 6,
           whiteSpace: "pre-wrap",
         }}
       >
@@ -286,10 +284,11 @@ function Caption({ beat, start, t }: { beat?: Beat; start: number; t: number }) 
         <div
           style={{
             font: `600 26px ${theme.mono}`,
-            color: theme.night,
-            background: theme.amber,
+            color: theme.ink,
+            border: `2px solid ${theme.ink}`,
+            background: theme.orange,
             padding: "8px 16px",
-            borderRadius: 8,
+            flexShrink: 0,
           }}
         >
           {beat.label}
@@ -298,13 +297,14 @@ function Caption({ beat, start, t }: { beat?: Beat; start: number; t: number }) 
       <div
         style={{
           fontSize: 38,
-          color: theme.termFg,
+          color: theme.ink,
           fontWeight: 500,
           // A backdrop, since a zoomed window can run under the caption.
-          background: "rgb(12 13 15 / 0.88)",
+          background: theme.cream,
+          border: `2px solid ${theme.ink}`,
+          boxShadow: `5px 5px 0 ${theme.ink}`,
           padding: "6px 18px",
-          borderRadius: 10,
-        }}
+          }}
       >
         <Text text={beat.caption} />
       </div>
@@ -323,11 +323,10 @@ function Text({ text }: { text: string }) {
             style={{
               fontFamily: theme.mono,
               fontSize: "0.9em",
-              color: theme.amber,
-              background: "rgb(255 176 0 / 0.1)",
+              color: theme.orangeDeep,
+              background: "var(--ink-orange-tint)",
               padding: "2px 10px",
-              borderRadius: 6,
-            }}
+                }}
           >
             {part}
           </span>
@@ -359,7 +358,7 @@ function Chips({ chips, t }: { chips: { chip: Chip; start: number }[]; t: number
           fps,
           config: { damping: 14, stiffness: 160 },
         });
-        const tone = chip.ok ? "#9bd17a" : "#ff6b5b";
+        const tone = chip.ok ? theme.tealDeep : theme.orangeDeep;
         return (
           <div
             key={chip.text}
@@ -367,8 +366,7 @@ function Chips({ chips, t }: { chips: { chip: Chip; start: number }[]; t: number
               font: `600 24px ${theme.mono}`,
               color: tone,
               border: `2px solid ${tone}`,
-              background: "rgb(16 18 22 / 0.9)",
-              borderRadius: 999,
+              background: theme.cream,
               padding: "6px 18px",
               transform: `scale(${pop})`,
               whiteSpace: "pre",
