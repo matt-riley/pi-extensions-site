@@ -19,4 +19,4 @@ Sleep 3s
 Ctrl+o
 Sleep 550ms
 # cue: expand
-Sleep 9s
+Sleep 5400ms

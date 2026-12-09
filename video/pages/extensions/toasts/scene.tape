@@ -20,4 +20,4 @@ Sleep 3s
 Type "Where is the greeting defined?"
 Sleep 1600ms
 # cue: expired
-Sleep 8s
+Sleep 2300ms

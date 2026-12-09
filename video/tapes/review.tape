@@ -24,4 +24,4 @@ Sleep 400ms
 Enter
 Sleep 3300ms
 # cue: passed
-Sleep 3500ms
+Sleep 2300ms

@@ -18,4 +18,4 @@ Sleep 1000ms
 # cue: result
 Sleep 5600ms
 # cue: reason
-Sleep 9s
+Sleep 2700ms

@@ -22,4 +22,4 @@ Sleep 600ms
 # cue: reminder
 Sleep 5000ms
 # cue: read
-Sleep 8s
+Sleep 2100ms

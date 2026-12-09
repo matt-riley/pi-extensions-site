@@ -19,4 +19,4 @@ Sleep 4300ms
 # cue: push
 Sleep 4200ms
 # cue: result
-Sleep 9900ms
+Sleep 2200ms

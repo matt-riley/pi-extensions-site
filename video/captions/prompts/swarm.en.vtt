@@ -29,11 +29,11 @@ Pi runs that slice again and
 aggregates the returned verdict.
 
 7
-00:00:35.933 --> 00:00:38.857
+00:00:31.066 --> 00:00:33.990
 You can see which checks
 are accounted for.
 
 8
-00:00:38.857 --> 00:00:44.093
+00:00:33.990 --> 00:00:39.226
 Once both required slices pass on the
 same commit, the overall report passes.

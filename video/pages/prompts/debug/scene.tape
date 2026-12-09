@@ -19,4 +19,4 @@ Sleep 4200ms
 # cue: fix
 Sleep 4200ms
 # cue: result
-Sleep 9400ms
+Sleep 2300ms

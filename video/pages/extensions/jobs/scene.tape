@@ -24,4 +24,4 @@ Sleep 1400ms
 # cue: follow
 Sleep 5200ms
 # cue: passed
-Sleep 7s
+Sleep 5200ms

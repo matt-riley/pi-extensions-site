@@ -17,4 +17,4 @@ Sleep 2500ms
 # cue: callers
 Sleep 2300ms
 # cue: next
-Sleep 12s
+Sleep 3600ms

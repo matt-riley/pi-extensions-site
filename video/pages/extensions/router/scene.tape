@@ -22,4 +22,4 @@ Sleep 450ms
 # cue: playbook
 Sleep 4700ms
 # cue: repro
-Sleep 9s
+Sleep 3400ms

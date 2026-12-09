@@ -106,6 +106,10 @@ re-rendered master. Use the same demonstration, narration, and shot timing.
 The publisher carries forward the existing captions, recording and verification provenance, and
 skill links, and rejects a different running time.
 
+For a shorter edit of the same recording, publish the master with `--trim` and
+its matching retimed `.en.vtt` sidecar, including for the homepage. This preserves
+the poster, recording and verification provenance, and any shared page links.
+
 Publish the Getting Started composition at `/getting-started/`. Its recording
 fixture lives in `pages/guides/getting-started/`. The page records provenance
 for the root README that supplies its installation instructions.

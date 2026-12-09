@@ -30,4 +30,4 @@ Sleep 2s
 Type "/diff-turn"
 Sleep 400ms
 Enter
-Sleep 6s
+Sleep 4s

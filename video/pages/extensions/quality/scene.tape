@@ -22,4 +22,4 @@ Sleep 4500ms
 PageDown 4
 Sleep 450ms
 # cue: follow
-Sleep 9s
+Sleep 2100ms

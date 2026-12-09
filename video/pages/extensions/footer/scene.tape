@@ -22,4 +22,4 @@ Sleep 400ms
 Enter
 Sleep 600ms
 # cue: back
-Sleep 7s
+Sleep 4800ms

@@ -20,6 +20,6 @@ The agent re-reads the helper
 and sees the updated greeting.
 
 5
-00:00:31.167 --> 00:00:36.927
+00:00:25.234 --> 00:00:30.994
 The agent can work from the latest file when the
 session knows which old reads need to be refreshed.

@@ -22,4 +22,4 @@ Sleep 7800ms
 # cue: rerun
 Sleep 2600ms
 # cue: result
-Sleep 8000ms
+Sleep 2600ms

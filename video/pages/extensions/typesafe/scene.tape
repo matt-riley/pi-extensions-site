@@ -17,4 +17,4 @@ Sleep 1450ms
 # cue: answers
 Sleep 4600ms
 # cue: next
-Sleep 10s
+Sleep 3500ms

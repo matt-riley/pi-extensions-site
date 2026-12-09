@@ -24,4 +24,4 @@ Sleep 400ms
 Enter
 Sleep 1300ms
 # cue: report
-Sleep 10s
+Sleep 3s

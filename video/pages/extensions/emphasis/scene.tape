@@ -18,4 +18,4 @@ Sleep 1850ms
 # cue: checks
 Sleep 2500ms
 # cue: pills
-Sleep 8s
+Sleep 2900ms

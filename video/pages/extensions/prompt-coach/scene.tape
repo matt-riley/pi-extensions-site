@@ -18,4 +18,4 @@ Sleep 1000ms
 # cue: draft
 Sleep 6300ms
 # cue: ready
-Sleep 9s
+Sleep 5300ms
