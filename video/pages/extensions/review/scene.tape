@@ -5,7 +5,7 @@ Set TypingSpeed 45ms
 Hide
 Type "node scenes/run.mjs pages/extensions/review"
 Enter
-Sleep 4s
+Wait+Screen@25s /demo.demo/
 Show
 
 Sleep 1s

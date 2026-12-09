@@ -83,22 +83,22 @@
     },
     "/extensions/done-gate/": {
       "captions": "video/captions/extensions/done-gate.en.vtt",
-      "seconds": 34.466667,
+      "seconds": 35.883,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "003c740a70605af543af8e78c1d21838c5f6e83c"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "e3689924b1463ce63dde21a336ada1a1cca014a0"
       },
       "webm": {
-        "key": "videos/extensions/done-gate/aaa604ac28.webm",
-        "bytes": 1178527
+        "key": "videos/extensions/done-gate/9409623e7e.webm",
+        "bytes": 1774640
       },
       "mp4": {
-        "key": "videos/extensions/done-gate/7ed0ed8814.mp4",
-        "bytes": 824473
+        "key": "videos/extensions/done-gate/2b923042a0.mp4",
+        "bytes": 1466142
       },
       "poster": {
-        "key": "videos/extensions/done-gate/5705541a4d.jpg",
-        "bytes": 201953
+        "key": "videos/extensions/done-gate/e75fc3d6c3.jpg",
+        "bytes": 202063
       }
     },
     "/extensions/jobs/": {
@@ -223,22 +223,22 @@
     },
     "/extensions/review/": {
       "captions": "video/captions/extensions/review.en.vtt",
-      "seconds": 30.033333,
+      "seconds": 34.133333,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "35257543597c911c048b23f2f5d45fe2b336545f"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "e53f3b5418ac36d5cd4a06e7e814cc713407bdd8"
       },
       "webm": {
-        "key": "videos/extensions/review/3533097b7e.webm",
-        "bytes": 989561
+        "key": "videos/extensions/review/df077ebb1f.webm",
+        "bytes": 1738707
       },
       "mp4": {
-        "key": "videos/extensions/review/25bfde79f0.mp4",
-        "bytes": 693908
+        "key": "videos/extensions/review/01bc8154fb.mp4",
+        "bytes": 1513009
       },
       "poster": {
-        "key": "videos/extensions/review/5c4019704f.jpg",
-        "bytes": 198401
+        "key": "videos/extensions/review/2980910902.jpg",
+        "bytes": 198466
       }
     },
     "/extensions/quality/": {
@@ -263,22 +263,22 @@
     },
     "/extensions/doctor/": {
       "captions": "video/captions/extensions/doctor.en.vtt",
-      "seconds": 33.4,
+      "seconds": 33.536,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "e6e858b51fa8e7b85fee188bec24a68c5c1b0764"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "6e8e74ed3c24af9615b07e6df106651146009b08"
       },
       "webm": {
-        "key": "videos/extensions/doctor/6218a5e22f.webm",
-        "bytes": 1059969
+        "key": "videos/extensions/doctor/c888c4655b.webm",
+        "bytes": 1383727
       },
       "mp4": {
-        "key": "videos/extensions/doctor/de4e448fe3.mp4",
-        "bytes": 803278
+        "key": "videos/extensions/doctor/f72cd32bfc.mp4",
+        "bytes": 1084273
       },
       "poster": {
-        "key": "videos/extensions/doctor/2da446020d.jpg",
-        "bytes": 197697
+        "key": "videos/extensions/doctor/7bf694945d.jpg",
+        "bytes": 197892
       }
     },
     "/extensions/decision-rows/": {
@@ -303,22 +303,22 @@
     },
     "/extensions/watch-pr/": {
       "captions": "video/captions/extensions/watch-pr.en.vtt",
-      "seconds": 34.4,
+      "seconds": 34.709,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "574dd75f5893f331ab4114232ba6c881bb33e8e6"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "15e83e6d347225610f2726f5bb8f38175baba3a8"
       },
       "webm": {
-        "key": "videos/extensions/watch-pr/b3dda10778.webm",
-        "bytes": 1140384
+        "key": "videos/extensions/watch-pr/64dd8f6a6f.webm",
+        "bytes": 1694731
       },
       "mp4": {
-        "key": "videos/extensions/watch-pr/d47daed6b0.mp4",
-        "bytes": 832817
+        "key": "videos/extensions/watch-pr/7567d84cd1.mp4",
+        "bytes": 1390679
       },
       "poster": {
-        "key": "videos/extensions/watch-pr/a08b5b3278.jpg",
-        "bytes": 201296
+        "key": "videos/extensions/watch-pr/d5af2e32fd.jpg",
+        "bytes": 201427
       }
     },
     "/extensions/drift/": {
@@ -563,22 +563,22 @@
     },
     "/extensions/safe-compact/": {
       "captions": "video/captions/extensions/safe-compact.en.vtt",
-      "seconds": 31.033333,
+      "seconds": 38.016,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "d18a3e84f801cb68cbc40818bbd031093c061e37"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "82aabc8765d8eac4e560baef2a8064e676630a20"
       },
       "webm": {
-        "key": "videos/extensions/safe-compact/470c1afdaa.webm",
-        "bytes": 927072
+        "key": "videos/extensions/safe-compact/3971d54462.webm",
+        "bytes": 1468523
       },
       "mp4": {
-        "key": "videos/extensions/safe-compact/35f2f51a5b.mp4",
-        "bytes": 665177
+        "key": "videos/extensions/safe-compact/0d8391f80e.mp4",
+        "bytes": 1130478
       },
       "poster": {
-        "key": "videos/extensions/safe-compact/27959397b4.jpg",
-        "bytes": 208777
+        "key": "videos/extensions/safe-compact/b599d8c5d8.jpg",
+        "bytes": 208563
       }
     },
     "/extensions/subagents/": {
@@ -603,22 +603,22 @@
     },
     "/extensions/web-fetch/": {
       "captions": "video/captions/extensions/web-fetch.en.vtt",
-      "seconds": 34.266667,
+      "seconds": 35.051,
       "recorded": {
-        "content_sha": "5ad29da99d9e7fb42b4c37c609ecfe69d9424930",
-        "package_tree": "8b2d257bb6ec30c947856f3018be4f6f096dac60"
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "d3fd2a76cc14ef3268ab5969726e3bac068ccc11"
       },
       "webm": {
-        "key": "videos/extensions/web-fetch/f37a9c5b5b.webm",
-        "bytes": 870660
+        "key": "videos/extensions/web-fetch/374c1f6ab0.webm",
+        "bytes": 1488635
       },
       "mp4": {
-        "key": "videos/extensions/web-fetch/40ce4df8af.mp4",
-        "bytes": 643938
+        "key": "videos/extensions/web-fetch/f7a4123870.mp4",
+        "bytes": 1176280
       },
       "poster": {
-        "key": "videos/extensions/web-fetch/9476c92473.jpg",
-        "bytes": 205657
+        "key": "videos/extensions/web-fetch/3d2d21d3ac.jpg",
+        "bytes": 205486
       }
     },
     "/prompts/ship/": {

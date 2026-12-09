@@ -14,7 +14,7 @@
     },
     {
       "cue": "verified",
-      "caption": "The agent runs the repository’s check."
+      "caption": "The agent reads the recipe and runs its check."
     },
     {
       "cue": "summary",

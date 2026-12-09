@@ -20,11 +20,11 @@ The test passed, but a comment in the
 command line file still needs a response.
 
 5
-00:00:26.367 --> 00:00:30.455
+00:00:26.667 --> 00:00:30.755
 The report names the commit,
 check results, and open threads.
 
 6
-00:00:30.455 --> 00:00:33.807
+00:00:30.755 --> 00:00:34.107
 You can see what needs
 attention before you merge.
