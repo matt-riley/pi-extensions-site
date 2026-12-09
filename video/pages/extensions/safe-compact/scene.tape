@@ -5,7 +5,7 @@ Set TypingSpeed 45ms
 Hide
 Type "node scenes/run.mjs pages/extensions/safe-compact"
 Enter
-Sleep 4s
+Wait+Screen@25s /demo.demo/
 Show
 
 Sleep 1s
@@ -13,15 +13,15 @@ Sleep 1s
 Type "/plan start"
 Sleep 350ms
 Enter
-Sleep 500ms
+Sleep 1200ms
 Type "Read the greeting helper"
 Sleep 350ms
 Enter
-Sleep 3400ms
+Sleep 6700ms
 # cue: inspect
 Type "/safe-compact-info"
 Sleep 400ms
 Enter
-Sleep 700ms
+Sleep 1300ms
 # cue: report
 Sleep 10s

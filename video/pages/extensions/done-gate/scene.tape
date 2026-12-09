@@ -5,7 +5,7 @@ Set TypingSpeed 45ms
 Hide
 Type "node scenes/run.mjs pages/extensions/done-gate"
 Enter
-Sleep 4s
+Wait+Screen@25s /demo.demo/
 Show
 
 Sleep 1s
@@ -15,8 +15,8 @@ Sleep 400ms
 Enter
 Sleep 2200ms
 # cue: done
-Sleep 4900ms
+Sleep 5000ms
 # cue: verified
-Sleep 2200ms
+Sleep 3600ms
 # cue: summary
 Sleep 8s
