@@ -142,7 +142,9 @@ to either source warn on both pages at build time. An audit can add a separate `
 snapshot with the same shape as `recorded` after confirming the existing video still
 shows the current workflow. The build compares source object IDs against `verified`
 when present. An unrelated content commit does not trigger a warning, and the original
-capture stays under `recorded`. A new recording starts from its own capture provenance. The publisher checks out
+capture stays under `recorded`. A new recording starts from its own capture provenance.
+GitHub Actions builds list stale demos under **Stale demo warnings** on the run
+summary. The section appears when the build detects a source change. The publisher checks out
 `content.lock`; optionally set
 `PI_EXTENSIONS_SOURCE` to an existing **clean checkout at that exact commit**.
 `scripts/site/videos.mjs` validates the candidate before uploading. Upload errors
