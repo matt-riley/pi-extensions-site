@@ -457,9 +457,13 @@ svg {
   font-size: 0.84rem;
 }
 
+.content .table-scroll {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
 .content table {
   width: 100%;
-  margin: 1.25rem 0;
   border-collapse: collapse;
   font-size: 0.92rem;
 }
@@ -468,6 +472,7 @@ svg {
 .content td {
   padding: 0.55rem 0.75rem;
   border-bottom: 1px solid var(--border);
+  overflow-wrap: break-word;
   text-align: left;
   vertical-align: top;
 }
@@ -479,6 +484,10 @@ svg {
   font: 600 0.7rem/1.6 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.content table code {
+  white-space: nowrap;
 }
 
 .content tbody tr:hover td {
@@ -1423,12 +1432,6 @@ svg {
   .content h3[id]::before {
     display: none;
   }
-
-  .content table {
-    display: block;
-    overflow-x: auto;
-  }
-
 }
 
 @media (max-width: 740px) {

@@ -89,16 +89,17 @@ test("body and .hero clip decorative horizontal overflow", () => {
   assert.match(wideHeadingMarkerRule, /\bdisplay:\s*none\s*;/);
 });
 
-test(".content table uses normal table layout on desktop and scrolls horizontally on narrow viewports", () => {
-  const desktopTableRule = findDeclarations(topBlocks, ".content table");
-  assert.match(desktopTableRule, /\bwidth:\s*100%\s*;/);
-  assert.match(desktopTableRule, /\bborder-collapse:\s*collapse\s*;/);
-  assert.doesNotMatch(desktopTableRule, /\bdisplay:\s*block\s*;/);
-  assert.doesNotMatch(desktopTableRule, /\boverflow:\s*auto\s*;/);
+test("tables keep native layout and scroll within their container", () => {
+  const tableRule = findDeclarations(topBlocks, ".content table");
+  assert.match(tableRule, /\bwidth:\s*100%\s*;/);
+  assert.match(tableRule, /\bborder-collapse:\s*collapse\s*;/);
+  assert.doesNotMatch(tableRule, /\bdisplay:\s*block\s*;/);
+  assert.doesNotMatch(findDeclarations(narrowBlocks, ".content table"), /\bdisplay:\s*block\s*;/);
 
-  const narrowTableRule = findDeclarations(narrowBlocks, ".content table");
-  assert.match(narrowTableRule, /\bdisplay:\s*block\s*;/);
-  assert.match(narrowTableRule, /\boverflow-x:\s*auto\s*;/);
+  const scrollRule = findDeclarations(topBlocks, ".content .table-scroll");
+  assert.match(scrollRule, /\boverflow-x:\s*auto\s*;/);
+  assert.match(findDeclarations(topBlocks, ".content th, .content td"), /\boverflow-wrap:\s*break-word\s*;/);
+  assert.match(findDeclarations(topBlocks, ".content table code"), /\bwhite-space:\s*nowrap\s*;/);
 });
 
 test("sidebar prose navigation supports .nav-group-prose a alongside :last-child", () => {

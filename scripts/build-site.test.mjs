@@ -427,7 +427,7 @@ test("frontmatter is stripped, tables render and prompts get a heading", async (
   const { root, source, out } = await fixture(t);
   await build({ root, source, out });
   const alpha = await readFile(path.join(out, "extensions/alpha/index.html"), "utf8");
-  assert.match(alpha, /<table>/);
+  assert.match(alpha, /<div class="table-scroll" tabindex="0" role="region" aria-label="Table">\s*<table>[\s\S]*?<\/table>\s*<\/div>/);
 
   const prompt = await readFile(path.join(out, "prompts/thing/index.html"), "utf8");
   assert.match(prompt, /<h1>Do the thing<\/h1>/);
