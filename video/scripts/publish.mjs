@@ -96,6 +96,7 @@ export async function publishVideo({
       throw new Error("--visual-refresh must preserve the published running time");
     }
     const entry = { captions: `video/captions/${name}.en.vtt`, seconds, recorded };
+    if (visualRefresh && previous.verified) entry.verified = previous.verified;
     const assets = [];
     const webmSpeed = visualRefresh
       ? ["-deadline", "realtime", "-cpu-used", "5", "-threads", "4"]

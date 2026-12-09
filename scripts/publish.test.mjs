@@ -281,7 +281,7 @@ test("publishes a shared prompt and skill with one set of assets and preserves t
   await assert.rejects(publishVideo({ ...f, pageUrl: shareWith }), /publish the canonical video at \/prompts\/review\//);
 });
 
-test("a visual refresh preserves recording provenance and captions", async (t) => {
+test("a visual refresh preserves recording and verification provenance and captions", async (t) => {
   const f = await fixture(t);
   const pageUrl = "/extensions/guardrail/";
   const original = await publishVideo({ ...f, pageUrl });
@@ -289,6 +289,8 @@ test("a visual refresh preserves recording provenance and captions", async (t) =
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   const recorded = { content_sha: "a".repeat(40), package_tree: "b".repeat(40) };
   manifest.videos[pageUrl].recorded = recorded;
+  const verified = { content_sha: f.sha, package_tree: f.tree };
+  manifest.videos[pageUrl].verified = verified;
   await writeFile(manifestFile, JSON.stringify(manifest));
   const master = path.join(f.root, "video/out/extensions/guardrail.mp4");
   await writeFile(master, "visually refreshed master");
@@ -303,6 +305,7 @@ test("a visual refresh preserves recording provenance and captions", async (t) =
   assert.equal(result.uploaded.length, 3);
   assert.notEqual(result.entry.mp4.key, original.entry.mp4.key);
   assert.deepEqual(result.entry.recorded, recorded);
+  assert.deepEqual(result.entry.verified, verified);
   assert.equal(await readFile(path.join(f.root, result.entry.captions), "utf8"), vtt);
 
   const changedDuration = async (binary, args) => binary === "ffprobe"

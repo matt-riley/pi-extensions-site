@@ -85,24 +85,38 @@ export async function validateVideoManifest(manifest, pageUrls, { root = SITE_RO
     if (typeof entry.seconds !== "number" || !Number.isFinite(entry.seconds) || entry.seconds <= 0) {
       fail(`${page}: seconds must be a positive finite number`);
     }
-    if (!object(entry.recorded) || typeof entry.recorded.content_sha !== "string" || !SHA.test(entry.recorded.content_sha)) {
-      fail(`${page}: recorded.content_sha must be a 40-character git SHA`);
-    }
-    if (videoUsesSourceIds(page)) {
-      const sources = entry.recorded.sources;
-      if (!object(sources) || Object.keys(sources).length === 0 ||
-          Object.entries(sources).some(([file, sha]) => (
-            !(page === "/getting-started/" ? file === "README.md" : /^(?:prompts\/[a-z0-9-]+\.md|\.agents\/skills\/[a-z0-9-]+)$/.test(file)) ||
-            typeof sha !== "string" || !SHA.test(sha)
-          ))) {
-        fail(`${page}: recorded.sources must map the page source to a git object ID`);
+    validateProvenance(page, "recorded", entry.recorded);
+    if (Object.hasOwn(entry, "verified")) {
+      validateProvenance(page, "verified", entry.verified);
+      if (videoUsesSourceIds(page)) {
+        const sources = Object.keys(entry.recorded.sources);
+        if (sources.length !== Object.keys(entry.verified.sources).length ||
+            sources.some((source) => !Object.hasOwn(entry.verified.sources, source))) {
+          fail(`${page}: verified.sources must cover the recorded page sources`);
+        }
       }
-      continue;
-    }
-    const tree = entry.recorded.package_tree;
-    if (!(typeof tree === "string" && SHA.test(tree)) && !(page === "/" && tree === null)) {
-      fail(`${page}: recorded.package_tree must be a 40-character git tree SHA`);
     }
   }
   return manifest;
+}
+
+function validateProvenance(page, field, provenance) {
+  if (!object(provenance) || typeof provenance.content_sha !== "string" || !SHA.test(provenance.content_sha)) {
+    fail(`${page}: ${field}.content_sha must be a 40-character git SHA`);
+  }
+  if (videoUsesSourceIds(page)) {
+    const { sources } = provenance;
+    if (!object(sources) || Object.keys(sources).length === 0 ||
+        Object.entries(sources).some(([file, sha]) => (
+          !(page === "/getting-started/" ? file === "README.md" : /^(?:prompts\/[a-z0-9-]+\.md|\.agents\/skills\/[a-z0-9-]+)$/.test(file)) ||
+          typeof sha !== "string" || !SHA.test(sha)
+        ))) {
+      fail(`${page}: ${field}.sources must map the page source to a git object ID`);
+    }
+    return;
+  }
+  const tree = provenance.package_tree;
+  if (!(typeof tree === "string" && SHA.test(tree)) && !(page === "/" && tree === null)) {
+    fail(`${page}: ${field}.package_tree must be a 40-character git tree SHA`);
+  }
 }

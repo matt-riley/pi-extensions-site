@@ -103,7 +103,7 @@ npm run publish -- /extensions/guardrail/    # out/extensions/guardrail.mp4
 
 For a visual refresh of a published video, pass `--visual-refresh` with the
 re-rendered master. Use the same demonstration, narration, and shot timing.
-The publisher carries forward the existing captions, source provenance and
+The publisher carries forward the existing captions, recording and verification provenance, and
 skill links, and rejects a different running time.
 
 Publish the Getting Started composition at `/getting-started/`. Its recording
@@ -138,7 +138,11 @@ the intro), immutable media keys, caption paths, duration, and the pinned conten
 commit. Extension videos record a package tree. Prompt and skill videos record
 the Git object IDs of the prompt file and skill directory they demonstrate. A
 skill page sharing a prompt short uses the same media and caption paths. Changes
-to either source warn on both pages at build time. The publisher checks out
+to either source warn on both pages at build time. An audit can add a separate `verified`
+snapshot with the same shape as `recorded` after confirming the existing video still
+shows the current workflow. The build compares source object IDs against `verified`
+when present. An unrelated content commit does not trigger a warning, and the original
+capture stays under `recorded`. A new recording starts from its own capture provenance. The publisher checks out
 `content.lock`; optionally set
 `PI_EXTENSIONS_SOURCE` to an existing **clean checkout at that exact commit**.
 `scripts/site/videos.mjs` validates the candidate before uploading. Upload errors
