@@ -1,6 +1,8 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { halftone, theme } from "./theme";
 
+const coverArt = new URL("../../scripts/site/art/cover.webp", import.meta.url).href;
+
 /** Paper title card: a spot-ink rule draws in, then the title and line rise into place. */
 export function TitleCard({
   kicker,
@@ -36,31 +38,55 @@ export function TitleCard({
         opacity: out,
       }}
     >
-      <div style={{
-        position: "absolute",
-        right: 3,
-        top: 3,
-        width: 420,
-        height: 245,
-        background: halftone(theme.teal),
-        maskImage: "linear-gradient(225deg, black, transparent 76%)",
-      }} />
-      <div style={{
-        position: "absolute",
-        right: 0,
-        bottom: 0,
-        width: 315,
-        height: 170,
-        background: halftone(theme.violet),
-        maskImage: "linear-gradient(315deg, black, transparent 76%)",
-      }} />
+      {note ? (
+        <div style={{ position: "absolute", right: 3, top: 3, bottom: 3, width: 440 }}>
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: halftone(theme.teal),
+            maskImage: "linear-gradient(to left, black, transparent 90%)",
+          }} />
+          <div style={{
+            position: "absolute",
+            top: 209,
+            right: 53,
+            width: 330,
+            height: 525,
+            background: theme.orange,
+            mixBlendMode: "multiply",
+            transform: "rotate(-6deg) translate(-3px, 2px)",
+            clipPath: "polygon(3% 3%, 97% 0, 100% 92%, 89% 93%, 82% 98%, 61% 96%, 39% 100%, 20% 97%, 0 99%)",
+          }} />
+          <div style={{
+            position: "absolute",
+            top: 220,
+            right: 41,
+            width: 345,
+            height: 500,
+            background: `url("${coverArt}") center / cover`,
+            mixBlendMode: "multiply",
+            clipPath: "polygon(2% 2%, 98% 0, 100% 95%, 89% 94%, 77% 98%, 65% 96%, 45% 100%, 30% 97%, 16% 99%, 0 96%)",
+            transform: "rotate(-3deg)",
+          }} />
+          <div style={{
+            position: "absolute",
+            top: 197,
+            right: 164,
+            width: 128,
+            height: 40,
+            background: theme.paperSoft,
+            boxShadow: `3px 3px 0 ${theme.ink}`,
+            transform: "rotate(9deg)",
+          }} />
+        </div>
+      ) : null}
       <div
         style={{
           alignSelf: "flex-start",
           padding: "8px 18px",
           border: `2px solid ${theme.ink}`,
           background: theme.cream,
-          boxShadow: `6px 6px 0 ${theme.teal}`,
+          boxShadow: `5px 5px 0 ${theme.teal}`,
           font: `600 30px ${theme.mono}`,
           color: theme.tealDeep,
           letterSpacing: 1,
@@ -75,10 +101,10 @@ export function TitleCard({
           fontFamily: mono ? theme.mono : theme.display,
           fontSize: mono ? 59 : 104,
           fontWeight: 800,
-          fontVariationSettings: '"SOFT" 60, "WONK" 1',
+          fontVariationSettings: theme.displaySettings,
           lineHeight: 1.05,
           whiteSpace: mono ? "nowrap" : "normal",
-          maxWidth: 1410,
+          maxWidth: note ? 1050 : 1410,
           color: theme.ink,
           letterSpacing: mono ? -1 : -3,
           transform: `translateY(${(1 - rise) * 40}px)`,
@@ -92,7 +118,7 @@ export function TitleCard({
           fontSize: 44,
           color: theme.muted,
           marginTop: 24,
-          maxWidth: 1300,
+          maxWidth: note ? 1050 : 1300,
           lineHeight: 1.3,
           transform: `translateY(${(1 - rise) * 60}px)`,
           opacity: rise,
@@ -106,7 +132,9 @@ export function TitleCard({
             position: "absolute",
             left: 180,
             bottom: 62,
-            fontSize: 26,
+            fontSize: 22,
+            fontFamily: theme.mono,
+            maxWidth: "65ch",
             color: theme.muted,
             opacity: rise,
           }}

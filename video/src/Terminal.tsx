@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Aside, Beat, Chip, Clip } from "./scenes";
-import { halftone, theme } from "./theme";
+import { theme } from "./theme";
 
 const FULL_W = 1440; // the clip's width inside the window frame
 const NARROW_W = 1080; // while an aside card is on screen
@@ -56,7 +56,7 @@ export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
   const cam = camera(clip, t, fps, left, scale, aside);
 
   return (
-    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(0, 131, 138, 0.21)")}`, fontFamily: theme.sans, opacity: exit }}>
+    <AbsoluteFill style={{ background: theme.paper, fontFamily: theme.sans, opacity: exit }}>
       <AbsoluteFill style={{ transformOrigin: cam.origin, transform: cam.transform }}>
         <div
           style={{
@@ -66,7 +66,7 @@ export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
             width,
             overflow: "hidden",
             border: `2px solid ${theme.ink}`,
-            boxShadow: `10px 10px 0 ${theme.teal}`,
+            boxShadow: `5px 5px 0 ${theme.teal}`,
             transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + enter * 0.04})`,
             opacity: enter,
           }}
@@ -206,7 +206,7 @@ function Highlight({
         width: r.w * scale + pad * 2,
         height: r.h * scale + pad * 2,
         border: `3px solid ${theme.orange}`,
-        boxShadow: `0 0 0 4000px rgb(12 13 15 / ${0.45 * grow * fade})`,
+        boxShadow: `0 0 0 4000px color-mix(in srgb, ${theme.ink} ${45 * grow * fade}%, transparent)`,
         transform: `scale(${1.04 - grow * 0.04})`,
         opacity: Math.min(grow, fade),
       }}
@@ -231,7 +231,7 @@ function AsideCard({ aside, open }: { aside: Aside; open: number }) {
         border: `2px solid ${theme.ink}`,
         background: theme.paper,
         color: theme.ink,
-        boxShadow: `10px 10px 0 ${theme.violet}`,
+        boxShadow: `5px 5px 0 ${theme.violet}`,
         opacity: open,
         transform: `translateX(${(1 - open) * 120}px)`,
       }}
@@ -240,7 +240,7 @@ function AsideCard({ aside, open }: { aside: Aside; open: number }) {
         {aside.kicker}
       </div>
       <div style={{ height: 3, width: 90, background: theme.violetDeep, margin: "16px 0 22px" }} />
-      <div style={{ fontFamily: theme.display, fontSize: 40, fontWeight: 800, letterSpacing: -1, marginBottom: 22 }}>
+      <div style={{ fontFamily: theme.display, fontVariationSettings: theme.displaySettings, fontSize: 40, fontWeight: 800, letterSpacing: -1, marginBottom: 22 }}>
         {aside.title}
       </div>
       <div
@@ -276,6 +276,7 @@ function Caption({ beat, start, t }: { beat?: Beat; start: number; t: number }) 
         justifyContent: "center",
         alignItems: "center",
         gap: 22,
+        paddingInline: 90,
         opacity: show,
         transform: `translateY(${(1 - show) * 20}px)`,
       }}
@@ -296,7 +297,8 @@ function Caption({ beat, start, t }: { beat?: Beat; start: number; t: number }) 
       ) : null}
       <div
         style={{
-          fontSize: 38,
+          fontSize: 34,
+          fontFamily: theme.mono,
           color: theme.ink,
           fontWeight: 500,
           // A backdrop, since a zoomed window can run under the caption.
@@ -304,7 +306,7 @@ function Caption({ beat, start, t }: { beat?: Beat; start: number; t: number }) 
           border: `2px solid ${theme.ink}`,
           boxShadow: `5px 5px 0 ${theme.ink}`,
           padding: "6px 18px",
-          }}
+        }}
       >
         <Text text={beat.caption} />
       </div>

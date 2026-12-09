@@ -1,6 +1,6 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { GUARDS, RING_FIRST, RING_STEP } from "./guards";
-import { halftone, theme } from "./theme";
+import { theme } from "./theme";
 
 // Shots 3 and 9 share one picture: the five commands you type in a row, and a ring of guards you
 // don't type around them. Shot 3 draws it; shot 9 lights the guards one at a time.
@@ -70,7 +70,7 @@ function Row({ dim, frame, fps, drawn }: { dim: number; frame: number; fps: numb
                 font: `600 34px ${theme.mono}`,
                 color: theme.ink,
                 background: theme.cream,
-                boxShadow: `6px 6px 0 ${theme.teal}`,
+                boxShadow: `5px 5px 0 ${theme.teal}`,
                 border: `2px solid ${theme.ink}`,
                 padding: "16px 0",
               }}
@@ -158,7 +158,7 @@ function Caption({ label, text, show }: { label?: string; text: string; show: nu
           pi-{label}
         </div>
       ) : null}
-      <div style={{ fontSize: 48, color: theme.ink, fontFamily: theme.display, fontWeight: 800 }}>{text}</div>
+      <div style={{ fontSize: 39, color: theme.ink, fontFamily: theme.mono, fontWeight: 600 }}>{text}</div>
     </div>
   );
 }
@@ -175,7 +175,7 @@ export function LoopIntro() {
     extrapolateLeft: "clamp",
   });
   return (
-    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(118, 91, 167, 0.15)")}`, opacity: out }}>
+    <AbsoluteFill style={{ background: theme.paper, opacity: out }}>
       <Ring draw={ring} solid={false} />
       <div
         style={{
@@ -215,7 +215,7 @@ export function GuardRing() {
     extrapolateLeft: "clamp",
   });
   return (
-    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(118, 91, 167, 0.15)")}`, opacity: Math.min(enter, out) }}>
+    <AbsoluteFill style={{ background: theme.paper, opacity: Math.min(enter, out) }}>
       <Ring draw={1} solid />
       <Row dim={1} frame={frame} fps={fps} drawn />
       {GUARDS.map((guard, i) => {
@@ -242,7 +242,7 @@ export function GuardRing() {
                 color: isActive ? theme.ink : t >= FIRST + i * STEP ? theme.tealDeep : theme.muted,
                 border: `2px solid ${t >= FIRST + i * STEP ? theme.tealDeep : theme.ink}`,
                 transform: `scale(${1 + (isActive && !finale ? 0.08 * lit : 0)})`,
-                boxShadow: isActive ? `6px 6px 0 ${theme.violet}` : "none",
+                boxShadow: isActive ? `5px 5px 0 ${theme.violet}` : "none",
               }}
             >
               {guard.name}
