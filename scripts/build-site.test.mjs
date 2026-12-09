@@ -122,6 +122,33 @@ test("a mismatched package tree warns and the build still embeds the video", asy
   const alpha = await readFile(path.join(out, "extensions/alpha/index.html"), "utf8");
   assert.match(alpha, /Updated alpha behavior\./);
   assert.match(alpha, /<video\b/);
+
+  const manifestFile = path.join(root, "video/manifest.json");
+  const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
+  const entry = manifest.videos["/extensions/alpha/"];
+  const verified = (await git("rev-parse", "HEAD", "HEAD:packages/alpha")).stdout.trim().split("\n");
+  entry.verified = { content_sha: verified[0], package_tree: verified[1] };
+  await writeFile(manifestFile, JSON.stringify(manifest));
+
+  warn.mockClear();
+  await build({ root, source, out });
+  assert.deepEqual(warn.mock.calls, []);
+
+  await write(source, "packages/beta/README.md", "# Beta\n\nUnrelated update.\n");
+  await git("add", ".");
+  await commit("Update beta");
+  await build({ root, source, out });
+  assert.deepEqual(warn.mock.calls, []);
+
+  await write(source, "packages/alpha/README.md", `${ALPHA}\nA newer alpha workflow.\n`);
+  await git("add", ".");
+  await commit("Change the verified workflow");
+  await build({ root, source, out });
+  assert.deepEqual(warn.mock.calls, [
+    [`stale video: /extensions/alpha/ (packages/alpha changed since ${verified[1].slice(0, 7)})`],
+  ]);
+  assert.deepEqual(JSON.parse(await readFile(manifestFile, "utf8")).videos["/extensions/alpha/"].recorded,
+    { content_sha: contentSha, package_tree: packageTree });
 });
 
 test("an empty manifest omits the intro section and page video embeds", async (t) => {
@@ -803,6 +830,26 @@ test("a shared short embeds on both pages and warns on both source changes", asy
   await build({ root, source, out });
   assert.equal(warn.mock.calls.filter(([message]) => message.includes(prompt + " changed since")).length, 2);
   assert.match(await readFile(path.join(out, files[1]), "utf8"), /<video\b/);
+
+  const owner = manifest.videos["/prompts/thing/"];
+  const current = (await git("rev-parse", "HEAD", "HEAD:" + prompt, "HEAD:" + skill)).stdout.trim().split("\n");
+  owner.verified = { content_sha: current[0], sources: { [prompt]: current[1], [skill]: current[2] } };
+  await write(root, "video/manifest.json", JSON.stringify(manifest));
+  warn.mockClear();
+  await build({ root, source, out });
+  assert.deepEqual(warn.mock.calls, []);
+
+  await write(source, skill + "/example.md", "An updated skill example.\n");
+  await commit("Change the verified skill");
+  await build({ root, source, out });
+  assert.deepEqual(warn.mock.calls, Object.keys(manifest.videos).map((url) => [
+    `stale video: ${url} (${skill} changed since ${current[2].slice(0, 7)})`,
+  ]));
+
+  delete owner.verified.sources[skill];
+  await write(root, "video/manifest.json", JSON.stringify(manifest));
+  await assert.rejects(build({ root, source, out }), /verified.sources must cover the recorded page sources/);
+
 
   delete manifest.videos["/prompts/thing/"];
   await write(root, "video/manifest.json", JSON.stringify(manifest));

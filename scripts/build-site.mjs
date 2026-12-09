@@ -269,17 +269,17 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
       const page = pagesByUrl.get(url);
       const hasSourceIds = videoUsesSourceIds(url);
       if (!hasSourceIds && !url.startsWith("/extensions/")) continue;
-      const recorded = hasSourceIds ? entry.recorded.sources :
-        { [videoSourcePath(page)]: entry.recorded.package_tree };
+      const baseline = entry.verified ?? entry.recorded;
+      const sourceIds = hasSourceIds ? baseline.sources : { [videoSourcePath(page)]: baseline.package_tree };
       if (hasSourceIds) {
         const source = videoSourcePath(page);
         const owner = raw.shared_from && videoSourcePath(pagesByUrl.get(raw.shared_from));
-        if (!Object.hasOwn(recorded, source) || (owner && !Object.hasOwn(recorded, owner))) {
+        if (!Object.hasOwn(sourceIds, source) || (owner && !Object.hasOwn(sourceIds, owner))) {
           throw new Error(`${url}: missing video provenance for a page source`);
         }
       }
       if (content.sha === "local") continue;
-      for (const [source, recordedId] of Object.entries(recorded)) {
+      for (const [source, expectedId] of Object.entries(sourceIds)) {
         let currentId;
         try {
           currentId = git(["-C", content.dir, "rev-parse", "--verify", `${content.sha}:${source}`]).trim();
@@ -287,8 +287,8 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
           // An explicit source checkout can contain content that is not committed yet.
           if (!hasSourceIds) continue;
         }
-        if (currentId !== recordedId) {
-          console.warn(`stale video: ${url} (${source} changed since ${recordedId.slice(0, 7)})`);
+        if (currentId !== expectedId) {
+          console.warn(`stale video: ${url} (${source} changed since ${expectedId.slice(0, 7)})`);
         }
       }
     }

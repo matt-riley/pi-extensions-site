@@ -39,6 +39,10 @@
       "poster": {
         "key": "videos/extensions/guardrail/346e423c9e.jpg",
         "bytes": 197559
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "99df31c908cf755929f13884bfd603bab9f3231d"
       }
     },
     "/extensions/plan-mode/": {
@@ -59,6 +63,10 @@
       "poster": {
         "key": "videos/extensions/plan-mode/e66328cab8.jpg",
         "bytes": 197960
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "ad1228416bc498b12f1aa89a3356c9d4ffde65f0"
       }
     },
     "/extensions/until/": {
@@ -79,6 +87,10 @@
       "poster": {
         "key": "videos/extensions/until/6428582121.jpg",
         "bytes": 194826
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "d9f3d45794736cd3c180f581e757722d14613a2a"
       }
     },
     "/extensions/done-gate/": {
@@ -119,6 +131,10 @@
       "poster": {
         "key": "videos/extensions/jobs/1183c1c984.jpg",
         "bytes": 199330
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "03c484de059bf33326ed0f994283e1070be752c2"
       }
     },
     "/extensions/workbench/": {
@@ -139,6 +155,10 @@
       "poster": {
         "key": "videos/extensions/workbench/31989fda43.jpg",
         "bytes": 201807
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "8d65a1f13e52e99c5e05c9f4f18c7f89788d8654"
       }
     },
     "/extensions/footer/": {
@@ -159,6 +179,10 @@
       "poster": {
         "key": "videos/extensions/footer/630fb29346.jpg",
         "bytes": 198277
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "9abe56bf154fe17ad44f15b8f495e9092e2f6e41"
       }
     },
     "/extensions/toasts/": {
@@ -179,6 +203,10 @@
       "poster": {
         "key": "videos/extensions/toasts/c47a3f133a.jpg",
         "bytes": 201363
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "74722459dec1ec0adbd0373193c97e3cddeb36be"
       }
     },
     "/extensions/emphasis/": {
@@ -199,6 +227,10 @@
       "poster": {
         "key": "videos/extensions/emphasis/ebc71f898b.jpg",
         "bytes": 201029
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "f2b4da5a8cae0afa83271fedae5f157781384e40"
       }
     },
     "/extensions/affected/": {
@@ -219,6 +251,10 @@
       "poster": {
         "key": "videos/extensions/affected/74a27541c4.jpg",
         "bytes": 200164
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "026c5db2f55a0ae3b4fabb449019ce88a2f706e0"
       }
     },
     "/extensions/review/": {
@@ -259,6 +295,10 @@
       "poster": {
         "key": "videos/extensions/quality/76a9fb32e0.jpg",
         "bytes": 202593
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "40d17434b35efba4bc846b8f7ac8cfe75e64f3c5"
       }
     },
     "/extensions/doctor/": {
@@ -299,6 +339,10 @@
       "poster": {
         "key": "videos/extensions/decision-rows/56686c9438.jpg",
         "bytes": 202236
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "252cc2240b8a7f950a095b31b9cea5de0b4fbb14"
       }
     },
     "/extensions/watch-pr/": {
@@ -339,6 +383,10 @@
       "poster": {
         "key": "videos/extensions/drift/a4da038998.jpg",
         "bytes": 199610
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "62da4e2c33830a955382ec9f639f408dacd08c8e"
       }
     },
     "/extensions/diagnosis-nudge/": {
@@ -359,6 +407,10 @@
       "poster": {
         "key": "videos/extensions/diagnosis-nudge/911d5f9d48.jpg",
         "bytes": 206937
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "97eebae2c1b2c65c7f0f1512c2d4ebfd2c07fb2c"
       }
     },
     "/extensions/deslop/": {
@@ -379,6 +431,10 @@
       "poster": {
         "key": "videos/extensions/deslop/6f895d378d.jpg",
         "bytes": 201314
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "6aaac347c9b0aa28c207f84860542e2b45596470"
       }
     },
     "/extensions/code-search/": {
@@ -399,6 +455,10 @@
       "poster": {
         "key": "videos/extensions/code-search/93437e607f.jpg",
         "bytes": 204976
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "fa920bd0466b320f605029157677135e45402e89"
       }
     },
     "/extensions/skill-select/": {
@@ -419,6 +479,10 @@
       "poster": {
         "key": "videos/extensions/skill-select/ffa15f34c0.jpg",
         "bytes": 200685
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "7caa1ad6907a44374c0bad96e168706061fc316a"
       }
     },
     "/extensions/trail/": {
@@ -479,6 +543,10 @@
       "poster": {
         "key": "videos/extensions/agents/a363ab2c65.jpg",
         "bytes": 203342
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "912e168da414f367e9d1d646c586879ef3f45f55"
       }
     },
     "/extensions/router/": {
@@ -499,6 +567,10 @@
       "poster": {
         "key": "videos/extensions/router/0106bd496a.jpg",
         "bytes": 200290
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "2c48076efaf29b7b04ef18c6b63656d1d1abef7d"
       }
     },
     "/extensions/typesafe/": {
@@ -519,6 +591,10 @@
       "poster": {
         "key": "videos/extensions/typesafe/9904080817.jpg",
         "bytes": 205225
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "416ff8e0ac3ece9d324f142ed3f4303ee589f8ca"
       }
     },
     "/extensions/prompt-coach/": {
@@ -539,6 +615,10 @@
       "poster": {
         "key": "videos/extensions/prompt-coach/bfd6c7e090.jpg",
         "bytes": 202828
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "ad59be7f035dbc48bdf226fbbc50444420b79106"
       }
     },
     "/extensions/docs-drift/": {
@@ -559,6 +639,10 @@
       "poster": {
         "key": "videos/extensions/docs-drift/abf0104e52.jpg",
         "bytes": 203746
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "c76dde7f12b22c256ae7adacbeb124c1c1251557"
       }
     },
     "/extensions/safe-compact/": {
@@ -599,6 +683,10 @@
       "poster": {
         "key": "videos/extensions/subagents/620573e16f.jpg",
         "bytes": 206524
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "package_tree": "855e406eb8f84aa4dbcfea7635cde1f34194163c"
       }
     },
     "/extensions/web-fetch/": {
@@ -641,6 +729,12 @@
       "poster": {
         "key": "videos/prompts/ship/1d7822a79c.jpg",
         "bytes": 201854
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "sources": {
+          "prompts/ship.md": "713177e5503899381f40bdf9a534bba3da63a51d"
+        }
       }
     },
     "/prompts/debug/": {
@@ -663,6 +757,12 @@
       "poster": {
         "key": "videos/prompts/debug/9cbcb76526.jpg",
         "bytes": 202319
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "sources": {
+          "prompts/debug.md": "c7ce83024422c60ea1ef981dc9c1c9ead95a95dd"
+        }
       }
     },
     "/prompts/review/": {
@@ -686,6 +786,13 @@
       "poster": {
         "key": "videos/prompts/review/83da471f85.jpg",
         "bytes": 202621
+      },
+      "verified": {
+        "content_sha": "2a0baf93588c64e28649bdc70ffdd707d3d9b015",
+        "sources": {
+          "prompts/review.md": "82cedcdab27bdd85d4f78020fe3f0b5d9db6db47",
+          ".agents/skills/implementation-review": "bb25ea1fd8abf85cf4dfa33f11141356737a353c"
+        }
       }
     },
     "/skills/implementation-review/": {
