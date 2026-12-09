@@ -9,7 +9,7 @@ import { appendFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "no
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { lexer, Marked, Parser, TextRenderer } from "marked";
+import { lexer, Marked, Parser, Renderer, TextRenderer } from "marked";
 import { firstHeading, parseFrontmatter, stripFrontmatter } from "./site/frontmatter.mjs";
 import { checkLlmsCoverage, markdownOut, renderLlmsTxt, renderMarkdownCopy } from "./site/llms.mjs";
 import {
@@ -246,6 +246,9 @@ function renderMarkdown(markdown, rewrite, title) {
       },
       image(token) {
         return `<img src="${escapeHtml(rewrite(token.href, { image: true }))}" alt="${escapeHtml(token.text)}"${titleAttribute(token)}>`;
+      },
+      table(token) {
+        return `<div class="table-scroll" tabindex="0" role="region" aria-label="Table">\n${Renderer.prototype.table.call(this, token)}</div>\n`;
       },
     },
   });
