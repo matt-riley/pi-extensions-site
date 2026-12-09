@@ -40,7 +40,7 @@ Sleep 500ms
 Enter
 Sleep 4300ms
 # cue: verify
-Type "/plan"
+Type "/plan start"
 Sleep 500ms
 Enter
 Sleep 3900ms

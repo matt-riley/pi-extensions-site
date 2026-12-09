@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.360
+Checkpoint saves the working tree
+before an agent’s first edit in a turn.
+
+2
+00:00:07.400 --> 00:00:09.922
+Here the agent changes the greeting.
+
+3
+00:00:09.922 --> 00:00:13.844
+Slash diff turn shows what
+changed since the checkpoint.
+
+4
+00:00:13.844 --> 00:00:18.257
+Slash undo previews the restore,
+then waits for you to confirm.
+
+5
+00:00:18.257 --> 00:00:22.600
+A second diff shows the working
+tree is back where it started.
+
+6
+00:00:27.867 --> 00:00:30.374
+Inspect the change before you undo it.
+
+7
+00:00:30.374 --> 00:00:34.267
+You can restore the turn without
+making a temporary commit.

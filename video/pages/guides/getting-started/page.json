@@ -17,7 +17,7 @@
     },
     {
       "cue": "verify",
-      "caption": "Run `/plan` and look for the Plan Mode status."
+      "caption": "Use `/plan start` to verify Plan Mode is active."
     },
     {
       "cue": "exit",
@@ -26,7 +26,7 @@
   ],
   "takeaway": {
     "title": "Check one extension",
-    "line": "Look for the Plan Mode response after `/reload`."
+    "line": "Look for the active Plan Mode status after `/plan start`."
   },
   "narration": {
     "title": {
@@ -34,12 +34,13 @@
       "generation_id": "ca53qEzKhqgDXnWFyhSP"
     },
     "scene": {
-      "text": "Clone the collection into Pi’s agent extensions directory, then run npm install there. At the Pi prompt, type slash reload. Run slash plan to see Plan Mode switch on, and use slash plan exit when you’re done.",
-      "generation_id": "RoGdFS428KRitgWXkj8D"
+      "text": "Clone the collection into Pi’s agent extensions directory, then run npm install there. At the Pi prompt, type slash reload. Use slash plan start to turn on Plan Mode, then slash plan exit when you’re done.",
+      "generation_id": "Kpz7GnSJ6cBv750zSfYv"
     },
     "takeaway": {
       "text": "Once a collection command responds, you’re ready to choose an extension or try the full workflow.",
       "generation_id": "fuGA1veglGhyIK2kESPL"
     }
-  }
+  },
+  "recordingNote": "Recorded in a fresh Pi profile."
 }

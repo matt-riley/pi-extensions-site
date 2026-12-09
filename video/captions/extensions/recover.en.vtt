@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.560
+If Pi stops mid-turn, Recover
+records where it left off.
+
+2
+00:00:07.400 --> 00:00:12.578
+Here, a read finishes and a second tool
+starts before the session is cut off.
+
+3
+00:00:12.578 --> 00:00:15.402
+Resume that session and ask what to check.
+
+4
+00:00:15.402 --> 00:00:21.320
+Recover adds a note naming the completed call
+and the one that may have only partly run.
+
+5
+00:00:31.567 --> 00:00:35.873
+Check the current state before
+repeating an interrupted action.
+
+6
+00:00:35.873 --> 00:00:38.607
+Recover gives you the context to decide.
