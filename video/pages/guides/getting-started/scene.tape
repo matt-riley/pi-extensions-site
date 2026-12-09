@@ -32,7 +32,7 @@ Type "cd ~ && pi"
 Sleep 400ms
 Enter
 Hide
-Wait+Screen@100s /ready/
+Wait+Screen@100s /demo.demo/
 Show
 Sleep 1s
 Type "/reload"

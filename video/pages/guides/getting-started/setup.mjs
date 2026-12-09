@@ -13,7 +13,18 @@ const project = path.join(directory, "demo");
 const config = path.join(home, ".gitconfig");
 await mkdir(agent, { recursive: true });
 await mkdir(project, { recursive: true });
-await writeFile(path.join(agent, "settings.json"), JSON.stringify({ quietStartup: true }));
+await writeFile(path.join(agent, "settings.json"), JSON.stringify({
+  quietStartup: true, defaultProvider: "demo", defaultModel: "demo",
+}));
+await writeFile(path.join(agent, "models.json"), JSON.stringify({
+  providers: {
+    demo: {
+      baseUrl: "http://127.0.0.1:9/v1", api: "openai-completions", apiKey: "fixture",
+      models: [{ id: "demo", name: "demo", input: ["text"], contextWindow: 200000,
+        maxTokens: 4000, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } }],
+    },
+  },
+}));
 execFileSync("git", ["config", "--file", config,
   "url." + source + ".insteadOf", "https://github.com/matt-riley/pi-extensions"]);
 execFileSync("git", ["config", "--file", config, "advice.detachedHead", "false"]);
