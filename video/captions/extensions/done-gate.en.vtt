@@ -24,11 +24,11 @@ The agent then runs the repository’s
 own check, which includes the example.
 
 6
-00:00:27.633 --> 00:00:30.441
+00:00:29.033 --> 00:00:31.841
 If your repository has
 a verification recipe,
 
 7
-00:00:30.441 --> 00:00:33.873
+00:00:31.841 --> 00:00:35.273
 Done-gate can point the agent
 to it before it wraps up.
