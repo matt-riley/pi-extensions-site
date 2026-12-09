@@ -106,19 +106,27 @@ test("a mismatched package tree warns and the build still embeds the video", asy
   const [contentSha, packageTree] = stdout.trim().split("\n");
   await writeAlphaVideo(root, { content_sha: contentSha, package_tree: packageTree });
 
+  const summaryFile = path.join(root, "step-summary.md");
+  const existingSummary = "## Existing build notes\n";
+  await writeFile(summaryFile, existingSummary);
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   t.onTestFinished(() => warn.mockRestore());
-  await build({ root, source, out });
+  await build({ root, source, out, summaryFile });
   assert.deepEqual(warn.mock.calls, []);
+  assert.equal(await readFile(summaryFile, "utf8"), existingSummary);
 
   await write(source, "packages/alpha/README.md", `${ALPHA}\nUpdated alpha behavior.\n`);
   await git("add", "packages/alpha/README.md");
   await commit("Update alpha");
 
-  await build({ root, source, out });
+  await build({ root, source, out, summaryFile });
   assert.deepEqual(warn.mock.calls, [
     [`stale video: /extensions/alpha/ (packages/alpha changed since ${packageTree.slice(0, 7)})`],
   ]);
+  assert.equal(await readFile(summaryFile, "utf8"), existingSummary +
+    "\n## Stale demo warnings\n\n" +
+    '- <a href="https://pi-extensions.mattriley.tools/extensions/alpha/">/extensions/alpha/</a>, ' +
+    `<code>packages/alpha</code> changed since <code>${packageTree.slice(0, 7)}</code>.\n`);
   const alpha = await readFile(path.join(out, "extensions/alpha/index.html"), "utf8");
   assert.match(alpha, /Updated alpha behavior\./);
   assert.match(alpha, /<video\b/);

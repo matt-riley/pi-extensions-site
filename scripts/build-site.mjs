@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, statSync } from "node:fs";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,7 @@ import { firstHeading, parseFrontmatter, stripFrontmatter } from "./site/frontma
 import { checkLlmsCoverage, markdownOut, renderLlmsTxt, renderMarkdownCopy } from "./site/llms.mjs";
 import {
   CONTENT_REPO,
+  SITE_URL,
   escapeHtml,
   renderLanding,
   renderNotFound,
@@ -253,7 +254,7 @@ function renderMarkdown(markdown, rewrite, title) {
   return /^#\s+/.test(body.trimStart()) ? html : `<h1>${escapeHtml(title)}</h1>\n${html}`;
 }
 
-export async function build({ source, root = SITE_ROOT, out } = {}) {
+export async function build({ source, root = SITE_ROOT, out, summaryFile } = {}) {
   if (!out) throw new Error("build needs an output directory");
   const content = source
     ? { dir: path.resolve(source), sha: commitOf(path.resolve(source)) ?? "local" }
@@ -263,6 +264,7 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
     const videos = await readVideoManifest(root);
     await validateVideoManifest(videos, ["/", ...model.pages.map((page) => page.url)], { root });
     const pagesByUrl = new Map(model.pages.map((page) => [page.url, page]));
+    const staleVideos = [];
     for (const [url, raw] of Object.entries(videos.videos)) {
       if (url === "/") continue;
       const entry = videoEntry(videos, url);
@@ -288,8 +290,20 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
           if (!hasSourceIds) continue;
         }
         if (currentId !== expectedId) {
-          console.warn(`stale video: ${url} (${source} changed since ${expectedId.slice(0, 7)})`);
+          const since = expectedId.slice(0, 7);
+          console.warn(`stale video: ${url} (${source} changed since ${since})`);
+          staleVideos.push({ url, source, since });
         }
+      }
+    }
+    if (summaryFile && staleVideos.length) {
+      const warnings = staleVideos.map(({ url, source, since }) =>
+        `- <a href="${escapeHtml(SITE_URL + encodeURI(url))}">${escapeHtml(url)}</a>, ` +
+        `<code>${escapeHtml(source)}</code> changed since <code>${since}</code>.`);
+      try {
+        await appendFile(summaryFile, `\n## Stale demo warnings\n\n${warnings.join("\n")}\n`);
+      } catch (error) {
+        console.warn(`Could not write stale demo warnings to the GitHub Actions summary: ${error.message}`);
       }
     }
     // Assets copied into dist/assets/, read up front so every page links them by content hash.
@@ -373,6 +387,7 @@ function cliSource(args) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await build({
     source: cliSource(process.argv.slice(2)),
+    summaryFile: process.env.GITHUB_STEP_SUMMARY,
     out: path.join(SITE_ROOT, "dist"),
   });
   const short = (sha) => sha.slice(0, 7);
