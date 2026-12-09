@@ -25,11 +25,11 @@ The hosted CI response is a labeled
 fixture for the exact commit that arrived.
 
 6
-00:00:31.900 --> 00:00:36.077
+00:00:24.167 --> 00:00:28.344
 When you ship, keep the local
 result and hosted status separate.
 
 7
-00:00:36.077 --> 00:00:39.340
+00:00:28.344 --> 00:00:31.607
 Check the commit that
 actually reached the remote.

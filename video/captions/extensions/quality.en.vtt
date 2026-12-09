@@ -20,10 +20,10 @@ which starts checking whether a
 suspected unused export has callers.
 
 5
-00:00:27.967 --> 00:00:30.545
+00:00:21.034 --> 00:00:23.612
 Investigate the finding before editing.
 
 6
-00:00:30.545 --> 00:00:35.967
+00:00:23.612 --> 00:00:29.034
 A passing check after the change gives you
 evidence that the behavior still works.

@@ -16,11 +16,11 @@ Code search follows that import
 and returns the source location.
 
 4
-00:00:25.700 --> 00:00:29.890
+00:00:19.234 --> 00:00:23.424
 Ask from the file you’re reading when
 several places use the same name.
 
 5
-00:00:29.890 --> 00:00:32.900
+00:00:23.424 --> 00:00:26.434
 That anchors the lookup to
 the call you care about.

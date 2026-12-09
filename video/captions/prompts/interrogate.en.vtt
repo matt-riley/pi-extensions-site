@@ -25,10 +25,10 @@ The default greeting passes, so only the
 broken shout example reaches the report.
 
 6
-00:00:37.767 --> 00:00:40.345
+00:00:32.400 --> 00:00:34.978
 The report shows the input, the output,
 
 7
-00:00:40.345 --> 00:00:44.247
+00:00:34.978 --> 00:00:38.880
 and why the remaining failure
 breaks the intended behavior.

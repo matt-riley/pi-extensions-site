@@ -25,10 +25,10 @@ and makes the flag separate
 from the positional argument.
 
 6
-00:00:29.933 --> 00:00:32.386
+00:00:22.799 --> 00:00:25.252
 Then Pi runs the original check again.
 
 7
-00:00:32.386 --> 00:00:35.613
+00:00:25.252 --> 00:00:28.479
 You can keep that same test
 as a regression check.

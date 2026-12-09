@@ -25,11 +25,11 @@ The agent fixes the code,
 and the second run passes.
 
 6
-00:00:26.633 --> 00:00:30.062
+00:00:23.266 --> 00:00:26.695
 Pick the check that covers
 the behaviour you need.
 
 7
-00:00:30.062 --> 00:00:33.353
+00:00:26.695 --> 00:00:29.986
 Until gives the agent a
 way to prove it locally.

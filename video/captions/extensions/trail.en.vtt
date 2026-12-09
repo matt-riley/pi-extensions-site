@@ -16,11 +16,11 @@ Trail checks that the pointer
 resolves when it writes the entry.
 
 4
-00:00:22.233 --> 00:00:26.410
+00:00:17.999 --> 00:00:22.176
 Give the trail the decision, a
 short reason, and a place to look.
 
 5
-00:00:26.410 --> 00:00:30.073
+00:00:22.176 --> 00:00:25.839
 That makes the record useful
 when you return to the work.

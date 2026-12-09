@@ -16,10 +16,10 @@ Pi runs the example to confirm the wrong
 greeting and points to the line that causes it.
 
 4
-00:00:29.667 --> 00:00:34.833
+00:00:20.700 --> 00:00:25.866
 You get a finding with the location,
 the exact input, and what went wrong.
 
 5
-00:00:34.833 --> 00:00:37.347
+00:00:25.866 --> 00:00:28.380
 The staged change is left as it was.
