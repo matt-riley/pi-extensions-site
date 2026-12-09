@@ -87,7 +87,8 @@ test("manifest videos appear after the page h1 with remote sources and hashed sa
   assert.equal(await readFile(path.join(out, "assets/video/extensions/alpha.en.vtt"), "utf8"), captions);
   const beta = await readFile(path.join(out, "extensions/beta/index.html"), "utf8");
   assert.doesNotMatch(beta, /<video\b/);
-  assert.doesNotMatch(alpha, /<script\b|autoplay|crossorigin/i);
+  assert.doesNotMatch(alpha, /<script\b/i);
+  assert.doesNotMatch(alpha.match(/<video\b[\s\S]*?<\/video>/i)[0], /\b(?:autoplay|crossorigin)\b/i);
 });
 
 test("a mismatched package tree warns and the build still embeds the video", async (t) => {
@@ -185,7 +186,7 @@ test("the offline SEO audit accepts remote media and checks local posters and ca
   });
 });
 
-test("every packages/ directory becomes a page and a landing card", async (t) => {
+test("every packages/ directory becomes a page and a landing catalogue entry", async (t) => {
   const { root, source, out } = await fixture(t);
   await build({ root, source, out });
   const landing = await readFile(path.join(out, "index.html"), "utf8");
@@ -202,7 +203,7 @@ test("every packages/ directory becomes a page and a landing card", async (t) =>
   await build({ root, source, out });
 
   const rebuilt = await readFile(path.join(out, "index.html"), "utf8");
-  assert.equal(rebuilt.match(/class="card"/g)?.length, 3);
+  assert.equal(rebuilt.match(/class="extension-entry"/g)?.length, 3);
   assert.match(rebuilt, /href="\/extensions\/gamma\/"/);
   assert.ok(existsSync(path.join(out, "extensions/gamma/index.html")));
 
@@ -228,7 +229,7 @@ test("the landing page embeds R2 intro assets and ships only same-origin caption
   assert.match(video, /<track kind="captions" src="\/assets\/video\/intro\.en\.vtt\?v=[0-9a-f]{10}" srclang="en"/);
   assert.ok(
     landing.indexOf('id="intro"') < landing.indexOf('id="extensions"'),
-    "the video comes before the extension cards",
+    "the video comes before the extension catalogue",
   );
   assert.equal([...video.matchAll(/https:\/\/pi-extensions-media\.mattriley\.tools\//g)].length, 3);
   for (const file of ["intro.webm", "intro.mp4", "intro-poster.jpg"]) {
@@ -251,6 +252,8 @@ test("pages link assets by content hash, so a deploy never pairs new HTML with a
     assert.match(html, new RegExp(`<link rel="stylesheet" href="/assets/style\\.css\\?v=${css}" />`), page);
   }
   const landing = await readFile(path.join(out, "index.html"), "utf8");
+  const cover = await version("art/cover.webp");
+  assert.ok(landing.includes(`src="/assets/art/cover.webp?v=${cover}"`), "the cover is linked by its hash");
   for (const file of ["intro.en.vtt"]) {
     const v = await version(`video/${file}`);
     assert.ok(landing.includes(`/assets/video/${file}?v=${v}`), `${file} is linked by its hash`);
@@ -500,7 +503,7 @@ test("landing page, 404, sidebar accessibility, and alternate markdown metadata 
 
   const landing = await readFile(path.join(out, "index.html"), "utf8");
   for (const id of ["extensions", "prompts", "skills", "guides"]) {
-    assert.match(landing, new RegExp(`<section class="index" id="${id}">`));
+    assert.match(landing, new RegExp(`<section[^>]* id="${id}">`));
     assert.match(landing, new RegExp(`href="#${id}"`));
   }
   assert.match(landing, /href="\/prompts\/thing\/"/);

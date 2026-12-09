@@ -1,0 +1,107 @@
+/* ==========================================================================
+   ZINE SYSTEM — Electric Acid Risograph & Collage Design Tokens
+   Standalone exportable CSS Custom Properties
+   ========================================================================== */
+
+:root {
+  /* Paper Stocks (Surfaces) */
+  --paper-base: #f6f3eb;
+  --paper-cream: #faf8f2;
+  --paper-warm: #ede7d9;
+  --paper-kraft: #e2d9c5;
+
+  /* Spot Inks (Electric Acid Riso) */
+  --ink-black: #1a1917;
+  --ink-muted: #57534c;
+  --ink-subtle: #787268;
+  --ink-teal: #00838a;
+  --ink-teal-deep: #005f64;
+  --ink-teal-tint: rgba(0, 131, 138, 0.14);
+  --ink-orange: #ff6c2f;
+  --ink-orange-deep: #b83d0b;
+  --ink-orange-tint: rgba(255, 108, 47, 0.16);
+  --ink-violet: #765ba7;
+  --ink-violet-deep: #533c7d;
+  --ink-violet-tint: rgba(118, 91, 167, 0.15);
+
+  /* Overprint Multiply Derivatives */
+  --overprint-teal-orange: #5b5630;
+  --overprint-orange-violet: #8e3d52;
+  --overprint-teal-violet: #1d4b73;
+  --overprint-tri: #272b2e;
+
+  /* Semantic Roles */
+  --bg-page: var(--paper-base);
+  --bg-surface: var(--paper-cream);
+  --bg-surface-alt: var(--paper-warm);
+  --bg-inset: var(--paper-kraft);
+  --text-primary: var(--ink-black);
+  --text-secondary: var(--ink-muted);
+  --text-inverse: var(--paper-cream);
+  --accent-primary: var(--ink-teal);
+  --accent-secondary: var(--ink-orange);
+  --accent-tertiary: var(--ink-violet);
+  --border-ink: var(--ink-black);
+  --border-subtle: rgba(26, 25, 23, 0.18);
+  --border-hairline: rgba(26, 25, 23, 0.1);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale (Strict 3-step body discipline + monumental hero display) */
+  --text-hero: clamp(3.25rem, 8vw, 7.25rem);
+  --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  /* Line Heights */
+  --leading-display: 0.94;
+  --leading-heading: 1.12;
+  --leading-body: 1.62;
+  --leading-mono: 1.45;
+
+  /* Tracking */
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-mono: 0.04em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Print Radii & Borders */
+  --radius-none: 0px;
+  --radius-cut: 2px;
+  --radius-stamp: 4px;
+  --radius-pill: 9999px;
+  --border-thin: 1px solid var(--border-ink);
+  --border-press: 2px solid var(--border-ink);
+
+  /* Hard Offset Print Shadows */
+  --shadow-ink-sm: 3px 3px 0 var(--ink-black);
+  --shadow-ink-md: 5px 5px 0 var(--ink-black);
+  --shadow-teal: 5px 5px 0 var(--ink-teal);
+  --shadow-orange: 5px 5px 0 var(--ink-orange);
+  --shadow-violet: 5px 5px 0 var(--ink-violet);
+
+  /* Risograph Misregistration & Texture Defaults */
+  --riso-offset-x: 2px;
+  --riso-offset-y: -2px;
+  --riso-grain-opacity: 0.055;
+  --halftone-size: 8px;
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
