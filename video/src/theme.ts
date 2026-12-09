@@ -1,18 +1,23 @@
-// The site's palette (scripts/site/style.css): paper and rust by day, ink and amber by night.
+// The print palette is shared with the site. Keep the recording's dark terminal legible.
 export const theme = {
-  paper: "#f5f1e8",
-  paperSoft: "#ece7da",
-  ink: "#1a1813",
-  muted: "#625e54",
-  rust: "#b8420a",
-  night: "#0c0d0f",
+  paper: "var(--paper-base)",
+  paperSoft: "var(--paper-warm)",
+  cream: "var(--paper-cream)",
+  ink: "var(--ink-black)",
+  muted: "var(--ink-muted)",
+  teal: "var(--ink-teal)",
+  tealDeep: "var(--ink-teal-deep)",
+  orange: "var(--ink-orange)",
+  orangeDeep: "var(--ink-orange-deep)",
+  violet: "var(--ink-violet)",
+  violetDeep: "var(--ink-violet-deep)",
   term: "#101216",
-  termFg: "#ebe7de",
-  termMuted: "#8d8c86",
-  termBorder: "#2a2e35",
-  amber: "#ffb000",
-  sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  mono: 'ui-monospace, "SF Mono", Menlo, monospace',
+  display: '"Fraunces Variable", Georgia, serif',
+  sans: '"Space Grotesk Variable", system-ui, sans-serif',
+  mono: '"IBM Plex Mono", Menlo, monospace',
 };
+
+export const halftone = (ink: string) =>
+  `radial-gradient(circle, ${ink} 1.4px, transparent 1.5px) 0 0 / 11px 11px`;
 
 export const FPS = 30;

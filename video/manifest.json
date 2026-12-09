@@ -9,16 +9,16 @@
         "package_tree": null
       },
       "webm": {
-        "key": "videos/intro/95d1915bcc.webm",
-        "bytes": 8327181
+        "key": "videos/intro/94e1249415.webm",
+        "bytes": 17766511
       },
       "mp4": {
-        "key": "videos/intro/f96270734f.mp4",
-        "bytes": 8717932
+        "key": "videos/intro/4782f6561e.mp4",
+        "bytes": 12330284
       },
       "poster": {
-        "key": "videos/intro/33fe86f323.jpg",
-        "bytes": 76623
+        "key": "videos/intro/e18d1af9be.jpg",
+        "bytes": 132972
       }
     },
     "/extensions/guardrail/": {
@@ -29,16 +29,16 @@
         "package_tree": "a84070eccbf83a77c45f9b87f067e69708f3b0b2"
       },
       "webm": {
-        "key": "videos/extensions/guardrail/c9a5d5e315.webm",
-        "bytes": 1185757
+        "key": "videos/extensions/guardrail/48e97d01af.webm",
+        "bytes": 2475959
       },
       "mp4": {
-        "key": "videos/extensions/guardrail/9967615377.mp4",
-        "bytes": 1232866
+        "key": "videos/extensions/guardrail/f8e17f307e.mp4",
+        "bytes": 1656102
       },
       "poster": {
-        "key": "videos/extensions/guardrail/cbb5ce1dff.jpg",
-        "bytes": 48245
+        "key": "videos/extensions/guardrail/2bc303ebcd.jpg",
+        "bytes": 97453
       }
     },
     "/extensions/plan-mode/": {
@@ -49,16 +49,16 @@
         "package_tree": "1b1ceced545f1c66188b77e58d8e4d66aa4a63aa"
       },
       "webm": {
-        "key": "videos/extensions/plan-mode/5526013bfa.webm",
-        "bytes": 1830551
+        "key": "videos/extensions/plan-mode/e977f7df32.webm",
+        "bytes": 2072166
       },
       "mp4": {
-        "key": "videos/extensions/plan-mode/8fa62e2d7d.mp4",
-        "bytes": 1810700
+        "key": "videos/extensions/plan-mode/cbf242a7a6.mp4",
+        "bytes": 1538309
       },
       "poster": {
-        "key": "videos/extensions/plan-mode/ac89452769.jpg",
-        "bytes": 49009
+        "key": "videos/extensions/plan-mode/f14e5b0770.jpg",
+        "bytes": 96024
       }
     },
     "/extensions/until/": {
@@ -69,16 +69,16 @@
         "package_tree": "23b27e3ed5759b8bb2df805186ba369f784e7703"
       },
       "webm": {
-        "key": "videos/extensions/until/810686618a.webm",
-        "bytes": 1553196
+        "key": "videos/extensions/until/7af6427f18.webm",
+        "bytes": 1855151
       },
       "mp4": {
-        "key": "videos/extensions/until/55c7188964.mp4",
-        "bytes": 1710678
+        "key": "videos/extensions/until/27a905ce74.mp4",
+        "bytes": 1402971
       },
       "poster": {
-        "key": "videos/extensions/until/fb10d5db14.jpg",
-        "bytes": 45209
+        "key": "videos/extensions/until/cee72e5b02.jpg",
+        "bytes": 95364
       }
     },
     "/extensions/done-gate/": {
@@ -89,16 +89,16 @@
         "package_tree": "003c740a70605af543af8e78c1d21838c5f6e83c"
       },
       "webm": {
-        "key": "videos/extensions/done-gate/372a9f6e47.webm",
-        "bytes": 1345214
+        "key": "videos/extensions/done-gate/5707de5e20.webm",
+        "bytes": 1668857
       },
       "mp4": {
-        "key": "videos/extensions/done-gate/4a68bc375b.mp4",
-        "bytes": 1174089
+        "key": "videos/extensions/done-gate/029d3a12a2.mp4",
+        "bytes": 1193015
       },
       "poster": {
-        "key": "videos/extensions/done-gate/ef37605576.jpg",
-        "bytes": 53816
+        "key": "videos/extensions/done-gate/0aebb7cf9a.jpg",
+        "bytes": 100016
       }
     },
     "/extensions/jobs/": {
@@ -109,16 +109,16 @@
         "package_tree": "5d0b4b97ceef7a39e5db1321b3cd1522813237e9"
       },
       "webm": {
-        "key": "videos/extensions/jobs/6a3b57e5c2.webm",
-        "bytes": 937515
+        "key": "videos/extensions/jobs/210e87802f.webm",
+        "bytes": 1254172
       },
       "mp4": {
-        "key": "videos/extensions/jobs/4016038cee.mp4",
-        "bytes": 868956
+        "key": "videos/extensions/jobs/da700aaca4.mp4",
+        "bytes": 847175
       },
       "poster": {
-        "key": "videos/extensions/jobs/ebc80ee5fb.jpg",
-        "bytes": 50014
+        "key": "videos/extensions/jobs/88eb13e99c.jpg",
+        "bytes": 98703
       }
     },
     "/extensions/workbench/": {
@@ -129,16 +129,16 @@
         "package_tree": "d3582f04c17c36aa61e7530563c66d53d489a398"
       },
       "webm": {
-        "key": "videos/extensions/workbench/288024166b.webm",
-        "bytes": 875195
+        "key": "videos/extensions/workbench/866b7b2a95.webm",
+        "bytes": 1199804
       },
       "mp4": {
-        "key": "videos/extensions/workbench/db559cd9b6.mp4",
-        "bytes": 887608
+        "key": "videos/extensions/workbench/e12e5b2a24.mp4",
+        "bytes": 967041
       },
       "poster": {
-        "key": "videos/extensions/workbench/be796f7386.jpg",
-        "bytes": 52710
+        "key": "videos/extensions/workbench/f0576925ad.jpg",
+        "bytes": 102681
       }
     },
     "/extensions/footer/": {
@@ -149,16 +149,16 @@
         "package_tree": "71ba07ab7449b7e412e2dfcfe4140ff2b0a290f6"
       },
       "webm": {
-        "key": "videos/extensions/footer/1ff650b642.webm",
-        "bytes": 852354
+        "key": "videos/extensions/footer/09c0b64192.webm",
+        "bytes": 1264691
       },
       "mp4": {
-        "key": "videos/extensions/footer/af28300da6.mp4",
-        "bytes": 867939
+        "key": "videos/extensions/footer/dcb89edd2b.mp4",
+        "bytes": 1023707
       },
       "poster": {
-        "key": "videos/extensions/footer/2a78fc3c42.jpg",
-        "bytes": 49977
+        "key": "videos/extensions/footer/5627750a09.jpg",
+        "bytes": 99066
       }
     },
     "/extensions/toasts/": {
@@ -169,16 +169,16 @@
         "package_tree": "d5f45f1c996f80dd4f29e01e9f46eb90fa55c117"
       },
       "webm": {
-        "key": "videos/extensions/toasts/365440df5d.webm",
-        "bytes": 800991
+        "key": "videos/extensions/toasts/e2a4cdf3cb.webm",
+        "bytes": 1175418
       },
       "mp4": {
-        "key": "videos/extensions/toasts/a715932f6d.mp4",
-        "bytes": 787150
+        "key": "videos/extensions/toasts/45f762eefb.mp4",
+        "bytes": 915051
       },
       "poster": {
-        "key": "videos/extensions/toasts/35ceb7981e.jpg",
-        "bytes": 52035
+        "key": "videos/extensions/toasts/bb8846f862.jpg",
+        "bytes": 100575
       }
     },
     "/extensions/emphasis/": {
@@ -189,16 +189,16 @@
         "package_tree": "2db68aa295568c2d695aef269ea490383199a951"
       },
       "webm": {
-        "key": "videos/extensions/emphasis/4793f8d820.webm",
-        "bytes": 891962
+        "key": "videos/extensions/emphasis/2e05944eab.webm",
+        "bytes": 1246173
       },
       "mp4": {
-        "key": "videos/extensions/emphasis/a03b91a880.mp4",
-        "bytes": 882243
+        "key": "videos/extensions/emphasis/82908ed41d.mp4",
+        "bytes": 965268
       },
       "poster": {
-        "key": "videos/extensions/emphasis/cfd28afd21.jpg",
-        "bytes": 51985
+        "key": "videos/extensions/emphasis/25ba0d062e.jpg",
+        "bytes": 101881
       }
     },
     "/extensions/affected/": {
@@ -209,16 +209,16 @@
         "package_tree": "8c8b733f445177df1a0c1351f2a81c548dec0a17"
       },
       "webm": {
-        "key": "videos/extensions/affected/a3145e344a.webm",
-        "bytes": 893316
+        "key": "videos/extensions/affected/148420bd3b.webm",
+        "bytes": 1231744
       },
       "mp4": {
-        "key": "videos/extensions/affected/f44db0983d.mp4",
-        "bytes": 861268
+        "key": "videos/extensions/affected/60bdc50438.mp4",
+        "bytes": 974211
       },
       "poster": {
-        "key": "videos/extensions/affected/dead4c027a.jpg",
-        "bytes": 51039
+        "key": "videos/extensions/affected/9001211d50.jpg",
+        "bytes": 100910
       }
     },
     "/extensions/review/": {
@@ -229,16 +229,16 @@
         "package_tree": "35257543597c911c048b23f2f5d45fe2b336545f"
       },
       "webm": {
-        "key": "videos/extensions/review/ee4e5d88af.webm",
-        "bytes": 1099918
+        "key": "videos/extensions/review/3d3c66fd46.webm",
+        "bytes": 1329593
       },
       "mp4": {
-        "key": "videos/extensions/review/1c56fb9aac.mp4",
-        "bytes": 1055719
+        "key": "videos/extensions/review/2ba1dbcf29.mp4",
+        "bytes": 857277
       },
       "poster": {
-        "key": "videos/extensions/review/4d4254f6d5.jpg",
-        "bytes": 49603
+        "key": "videos/extensions/review/55495fb49b.jpg",
+        "bytes": 99151
       }
     },
     "/extensions/quality/": {
@@ -249,16 +249,16 @@
         "package_tree": "4ee4104cb6e80f3b5ee4f50adff80dfce63db8d1"
       },
       "webm": {
-        "key": "videos/extensions/quality/a52dc8a10d.webm",
-        "bytes": 2691804
+        "key": "videos/extensions/quality/28b0a96e86.webm",
+        "bytes": 3098182
       },
       "mp4": {
-        "key": "videos/extensions/quality/c3ac4b5b40.mp4",
-        "bytes": 2507300
+        "key": "videos/extensions/quality/480491a361.mp4",
+        "bytes": 2072095
       },
       "poster": {
-        "key": "videos/extensions/quality/19cf592bab.jpg",
-        "bytes": 52265
+        "key": "videos/extensions/quality/3609eefafe.jpg",
+        "bytes": 102099
       }
     },
     "/extensions/doctor/": {
@@ -269,16 +269,16 @@
         "package_tree": "e6e858b51fa8e7b85fee188bec24a68c5c1b0764"
       },
       "webm": {
-        "key": "videos/extensions/doctor/4d85f32240.webm",
-        "bytes": 994608
+        "key": "videos/extensions/doctor/e73dac048f.webm",
+        "bytes": 1475970
       },
       "mp4": {
-        "key": "videos/extensions/doctor/67d164f1a2.mp4",
-        "bytes": 977348
+        "key": "videos/extensions/doctor/f6c8fb5cb2.mp4",
+        "bytes": 1068435
       },
       "poster": {
-        "key": "videos/extensions/doctor/3621f3ec0a.jpg",
-        "bytes": 49863
+        "key": "videos/extensions/doctor/2e2b206081.jpg",
+        "bytes": 98443
       }
     },
     "/extensions/decision-rows/": {
@@ -289,16 +289,16 @@
         "package_tree": "f38d0b67f13fa4045f4805a702f4b766a764c6aa"
       },
       "webm": {
-        "key": "videos/extensions/decision-rows/91046d06bb.webm",
-        "bytes": 1051147
+        "key": "videos/extensions/decision-rows/c87439e49f.webm",
+        "bytes": 1362036
       },
       "mp4": {
-        "key": "videos/extensions/decision-rows/50a52dcf43.mp4",
-        "bytes": 983936
+        "key": "videos/extensions/decision-rows/d5644b2d91.mp4",
+        "bytes": 1065347
       },
       "poster": {
-        "key": "videos/extensions/decision-rows/b79c0e864f.jpg",
-        "bytes": 54373
+        "key": "videos/extensions/decision-rows/8ddcf68237.jpg",
+        "bytes": 103132
       }
     },
     "/extensions/watch-pr/": {
@@ -309,16 +309,16 @@
         "package_tree": "574dd75f5893f331ab4114232ba6c881bb33e8e6"
       },
       "webm": {
-        "key": "videos/extensions/watch-pr/79a3a980f2.webm",
-        "bytes": 1253693
+        "key": "videos/extensions/watch-pr/93e399119c.webm",
+        "bytes": 1574369
       },
       "mp4": {
-        "key": "videos/extensions/watch-pr/96b512ff43.mp4",
-        "bytes": 1230134
+        "key": "videos/extensions/watch-pr/a858cc0521.mp4",
+        "bytes": 1109997
       },
       "poster": {
-        "key": "videos/extensions/watch-pr/f1f916de2f.jpg",
-        "bytes": 52311
+        "key": "videos/extensions/watch-pr/a4c535b2cb.jpg",
+        "bytes": 102123
       }
     },
     "/extensions/drift/": {
@@ -329,16 +329,16 @@
         "package_tree": "4ca931d2a73891b68d7b1c01d38207c46af773a2"
       },
       "webm": {
-        "key": "videos/extensions/drift/af3e749177.webm",
-        "bytes": 1254022
+        "key": "videos/extensions/drift/5be6f3ea59.webm",
+        "bytes": 1657368
       },
       "mp4": {
-        "key": "videos/extensions/drift/e000aa7525.mp4",
-        "bytes": 1112813
+        "key": "videos/extensions/drift/329902d7ea.mp4",
+        "bytes": 1069464
       },
       "poster": {
-        "key": "videos/extensions/drift/b132f46892.jpg",
-        "bytes": 49076
+        "key": "videos/extensions/drift/7c227bbc41.jpg",
+        "bytes": 98989
       }
     },
     "/extensions/diagnosis-nudge/": {
@@ -349,16 +349,16 @@
         "package_tree": "09afea8f671d5230a2a429e96517adb69d6263db"
       },
       "webm": {
-        "key": "videos/extensions/diagnosis-nudge/a95f6ca7b8.webm",
-        "bytes": 1213752
+        "key": "videos/extensions/diagnosis-nudge/b4127c0002.webm",
+        "bytes": 1503416
       },
       "mp4": {
-        "key": "videos/extensions/diagnosis-nudge/08099bc2a2.mp4",
-        "bytes": 1209836
+        "key": "videos/extensions/diagnosis-nudge/ff2bfaaeb5.mp4",
+        "bytes": 1115971
       },
       "poster": {
-        "key": "videos/extensions/diagnosis-nudge/a90cda912a.jpg",
-        "bytes": 58201
+        "key": "videos/extensions/diagnosis-nudge/ea3e123802.jpg",
+        "bytes": 107909
       }
     },
     "/extensions/deslop/": {
@@ -369,16 +369,16 @@
         "package_tree": "31e401148f280eb62f9094fbdef236cb9607f2d9"
       },
       "webm": {
-        "key": "videos/extensions/deslop/ec1310b6e4.webm",
-        "bytes": 1323503
+        "key": "videos/extensions/deslop/bbd2633b51.webm",
+        "bytes": 1544821
       },
       "mp4": {
-        "key": "videos/extensions/deslop/f3dbd8def3.mp4",
-        "bytes": 1149728
+        "key": "videos/extensions/deslop/846a5ceb75.mp4",
+        "bytes": 1094116
       },
       "poster": {
-        "key": "videos/extensions/deslop/dd1ff94a25.jpg",
-        "bytes": 52053
+        "key": "videos/extensions/deslop/31b6c5b7c6.jpg",
+        "bytes": 100515
       }
     },
     "/extensions/code-search/": {
@@ -389,16 +389,16 @@
         "package_tree": "dbc81e20c670d62d6a8d3e72222e368732f1cbe9"
       },
       "webm": {
-        "key": "videos/extensions/code-search/5aa780577e.webm",
-        "bytes": 956721
+        "key": "videos/extensions/code-search/e535184aae.webm",
+        "bytes": 1249280
       },
       "mp4": {
-        "key": "videos/extensions/code-search/2eaeffd27a.mp4",
-        "bytes": 979504
+        "key": "videos/extensions/code-search/ebfda7991e.mp4",
+        "bytes": 975236
       },
       "poster": {
-        "key": "videos/extensions/code-search/6a745830dd.jpg",
-        "bytes": 56108
+        "key": "videos/extensions/code-search/250c658270.jpg",
+        "bytes": 104737
       }
     },
     "/extensions/skill-select/": {
@@ -409,16 +409,16 @@
         "package_tree": "d49cceb54c60413707178254c7df5ba24ca39fbd"
       },
       "webm": {
-        "key": "videos/extensions/skill-select/f88ee7368a.webm",
-        "bytes": 851034
+        "key": "videos/extensions/skill-select/fd70d09006.webm",
+        "bytes": 1388185
       },
       "mp4": {
-        "key": "videos/extensions/skill-select/1010e7d0b8.mp4",
-        "bytes": 769955
+        "key": "videos/extensions/skill-select/00a7e307e5.mp4",
+        "bytes": 974630
       },
       "poster": {
-        "key": "videos/extensions/skill-select/79e3466d8a.jpg",
-        "bytes": 51367
+        "key": "videos/extensions/skill-select/56e2ea35e7.jpg",
+        "bytes": 101442
       }
     },
     "/extensions/trail/": {
@@ -429,16 +429,16 @@
         "package_tree": "a0d491e38fe8d76c30a3b869b5f932a126a6f02d"
       },
       "webm": {
-        "key": "videos/extensions/trail/0919831d04.webm",
-        "bytes": 1145654
+        "key": "videos/extensions/trail/65580e7031.webm",
+        "bytes": 1366588
       },
       "mp4": {
-        "key": "videos/extensions/trail/85236026c6.mp4",
-        "bytes": 1080694
+        "key": "videos/extensions/trail/d7d9047fae.mp4",
+        "bytes": 919741
       },
       "poster": {
-        "key": "videos/extensions/trail/c10eef3c00.jpg",
-        "bytes": 47278
+        "key": "videos/extensions/trail/2332d604dc.jpg",
+        "bytes": 97393
       }
     },
     "/extensions/architecture/": {
@@ -449,16 +449,16 @@
         "package_tree": "460db8a390640fc7825b556b8685050e28144577"
       },
       "webm": {
-        "key": "videos/extensions/architecture/8210f3c3f1.webm",
-        "bytes": 946918
+        "key": "videos/extensions/architecture/63e3999d07.webm",
+        "bytes": 1369029
       },
       "mp4": {
-        "key": "videos/extensions/architecture/4f841dde2a.mp4",
-        "bytes": 875185
+        "key": "videos/extensions/architecture/9a2e9c6205.mp4",
+        "bytes": 976153
       },
       "poster": {
-        "key": "videos/extensions/architecture/ae02b83882.jpg",
-        "bytes": 54776
+        "key": "videos/extensions/architecture/acdd93ca1d.jpg",
+        "bytes": 104365
       }
     },
     "/extensions/agents/": {
@@ -469,16 +469,16 @@
         "package_tree": "8db431046e3346f01e2262fc9792cb01ea6ec2cb"
       },
       "webm": {
-        "key": "videos/extensions/agents/3b2ec2e8ee.webm",
-        "bytes": 1446569
+        "key": "videos/extensions/agents/66065a3b04.webm",
+        "bytes": 2060550
       },
       "mp4": {
-        "key": "videos/extensions/agents/e1bdfa38ff.mp4",
-        "bytes": 1367844
+        "key": "videos/extensions/agents/29eb625cbc.mp4",
+        "bytes": 1357831
       },
       "poster": {
-        "key": "videos/extensions/agents/f505626dd3.jpg",
-        "bytes": 53261
+        "key": "videos/extensions/agents/3147b9ff51.jpg",
+        "bytes": 102461
       }
     },
     "/extensions/router/": {
@@ -489,16 +489,16 @@
         "package_tree": "8c89a2c1033154a5a59b22ba35362686da9f7937"
       },
       "webm": {
-        "key": "videos/extensions/router/50edda84c6.webm",
-        "bytes": 1262113
+        "key": "videos/extensions/router/4632eefe05.webm",
+        "bytes": 1481420
       },
       "mp4": {
-        "key": "videos/extensions/router/f0992b3219.mp4",
-        "bytes": 1153094
+        "key": "videos/extensions/router/69ca2f98aa.mp4",
+        "bytes": 1042829
       },
       "poster": {
-        "key": "videos/extensions/router/c97f26749a.jpg",
-        "bytes": 50532
+        "key": "videos/extensions/router/7c42f3ea2a.jpg",
+        "bytes": 99492
       }
     },
     "/extensions/typesafe/": {
@@ -509,16 +509,16 @@
         "package_tree": "7ad9e71b9d079094f7e48c7c035970334deac5ef"
       },
       "webm": {
-        "key": "videos/extensions/typesafe/99f5ba3024.webm",
-        "bytes": 1080856
+        "key": "videos/extensions/typesafe/f1610926b5.webm",
+        "bytes": 1405541
       },
       "mp4": {
-        "key": "videos/extensions/typesafe/65f375353f.mp4",
-        "bytes": 1028131
+        "key": "videos/extensions/typesafe/e76b029cbe.mp4",
+        "bytes": 1019185
       },
       "poster": {
-        "key": "videos/extensions/typesafe/584761e20e.jpg",
-        "bytes": 54921
+        "key": "videos/extensions/typesafe/f5d9ef54f3.jpg",
+        "bytes": 104139
       }
     },
     "/extensions/prompt-coach/": {
@@ -529,16 +529,16 @@
         "package_tree": "1b59d04f5fbfa2120f63d808e1269bf51123fbea"
       },
       "webm": {
-        "key": "videos/extensions/prompt-coach/afa24a7a0a.webm",
-        "bytes": 944112
+        "key": "videos/extensions/prompt-coach/68b1686530.webm",
+        "bytes": 1356989
       },
       "mp4": {
-        "key": "videos/extensions/prompt-coach/f1f3416c09.mp4",
-        "bytes": 890027
+        "key": "videos/extensions/prompt-coach/0a1177d740.mp4",
+        "bytes": 986444
       },
       "poster": {
-        "key": "videos/extensions/prompt-coach/8a25c894f9.jpg",
-        "bytes": 54186
+        "key": "videos/extensions/prompt-coach/b78967f691.jpg",
+        "bytes": 103622
       }
     },
     "/extensions/docs-drift/": {
@@ -549,16 +549,16 @@
         "package_tree": "67d5de301f60e423c8c2139b611551a912db5c51"
       },
       "webm": {
-        "key": "videos/extensions/docs-drift/6dd3c73493.webm",
-        "bytes": 918180
+        "key": "videos/extensions/docs-drift/86ad2d9625.webm",
+        "bytes": 1301659
       },
       "mp4": {
-        "key": "videos/extensions/docs-drift/b15ac2de1b.mp4",
-        "bytes": 898067
+        "key": "videos/extensions/docs-drift/068262a0b6.mp4",
+        "bytes": 934433
       },
       "poster": {
-        "key": "videos/extensions/docs-drift/9ffd6a3973.jpg",
-        "bytes": 53807
+        "key": "videos/extensions/docs-drift/96331a8aca.jpg",
+        "bytes": 103463
       }
     },
     "/extensions/safe-compact/": {
@@ -569,16 +569,16 @@
         "package_tree": "d18a3e84f801cb68cbc40818bbd031093c061e37"
       },
       "webm": {
-        "key": "videos/extensions/safe-compact/7e189b9b20.webm",
-        "bytes": 1055518
+        "key": "videos/extensions/safe-compact/57ee00efbd.webm",
+        "bytes": 1266622
       },
       "mp4": {
-        "key": "videos/extensions/safe-compact/b7c2e6fb5f.mp4",
-        "bytes": 940266
+        "key": "videos/extensions/safe-compact/8d280d3d95.mp4",
+        "bytes": 822528
       },
       "poster": {
-        "key": "videos/extensions/safe-compact/4e79bd0891.jpg",
-        "bytes": 59708
+        "key": "videos/extensions/safe-compact/ce0f57444d.jpg",
+        "bytes": 108067
       }
     },
     "/extensions/subagents/": {
@@ -589,16 +589,16 @@
         "package_tree": "bb9365987e2af18ccf405f754767bf84fecfa7b5"
       },
       "webm": {
-        "key": "videos/extensions/subagents/b9d8eded44.webm",
-        "bytes": 1228715
+        "key": "videos/extensions/subagents/2564a82bde.webm",
+        "bytes": 1314134
       },
       "mp4": {
-        "key": "videos/extensions/subagents/48d0641fcf.mp4",
-        "bytes": 1179465
+        "key": "videos/extensions/subagents/215f3872cc.mp4",
+        "bytes": 926204
       },
       "poster": {
-        "key": "videos/extensions/subagents/a5c6dfe575.jpg",
-        "bytes": 57193
+        "key": "videos/extensions/subagents/74223bf57f.jpg",
+        "bytes": 106044
       }
     },
     "/extensions/web-fetch/": {
@@ -609,16 +609,16 @@
         "package_tree": "8b2d257bb6ec30c947856f3018be4f6f096dac60"
       },
       "webm": {
-        "key": "videos/extensions/web-fetch/3a2d2deca9.webm",
-        "bytes": 1083033
+        "key": "videos/extensions/web-fetch/1c8f4b359c.webm",
+        "bytes": 1305447
       },
       "mp4": {
-        "key": "videos/extensions/web-fetch/92e2f5bdc0.mp4",
-        "bytes": 1024734
+        "key": "videos/extensions/web-fetch/dca3cce0a2.mp4",
+        "bytes": 903327
       },
       "poster": {
-        "key": "videos/extensions/web-fetch/b35400236f.jpg",
-        "bytes": 55626
+        "key": "videos/extensions/web-fetch/7e3cb6b81d.jpg",
+        "bytes": 104847
       }
     },
     "/prompts/ship/": {
@@ -631,16 +631,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/ship/264d5e9af9.webm",
-        "bytes": 1397763
+        "key": "videos/prompts/ship/2db06e93cb.webm",
+        "bytes": 2195282
       },
       "mp4": {
-        "key": "videos/prompts/ship/cb6270c052.mp4",
-        "bytes": 1398672
+        "key": "videos/prompts/ship/b5ba012aa7.mp4",
+        "bytes": 1572484
       },
       "poster": {
-        "key": "videos/prompts/ship/a6cc113a13.jpg",
-        "bytes": 52651
+        "key": "videos/prompts/ship/d52adad692.jpg",
+        "bytes": 101408
       }
     },
     "/prompts/debug/": {
@@ -653,16 +653,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/debug/b9e1cf3d82.webm",
-        "bytes": 1320393
+        "key": "videos/prompts/debug/7e4c77fcb7.webm",
+        "bytes": 2222706
       },
       "mp4": {
-        "key": "videos/prompts/debug/59ce264072.mp4",
-        "bytes": 1285593
+        "key": "videos/prompts/debug/f082e150f3.mp4",
+        "bytes": 1500977
       },
       "poster": {
-        "key": "videos/prompts/debug/dac2f82fd0.jpg",
-        "bytes": 52708
+        "key": "videos/prompts/debug/1930b9d8dc.jpg",
+        "bytes": 102008
       }
     },
     "/prompts/review/": {
@@ -676,16 +676,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/review/63782042a0.webm",
-        "bytes": 1113189
+        "key": "videos/prompts/review/6b54a696ea.webm",
+        "bytes": 1738489
       },
       "mp4": {
-        "key": "videos/prompts/review/983de6a185.mp4",
-        "bytes": 1034532
+        "key": "videos/prompts/review/0bfd734d54.mp4",
+        "bytes": 1277027
       },
       "poster": {
-        "key": "videos/prompts/review/79c45dcb67.jpg",
-        "bytes": 52956
+        "key": "videos/prompts/review/0f028021e1.jpg",
+        "bytes": 102153
       }
     },
     "/skills/implementation-review/": {
@@ -702,16 +702,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/arena/0f148f58a4.webm",
-        "bytes": 2223815
+        "key": "videos/prompts/arena/e9ab4067d9.webm",
+        "bytes": 2616191
       },
       "mp4": {
-        "key": "videos/prompts/arena/aaed748979.mp4",
-        "bytes": 2071983
+        "key": "videos/prompts/arena/9a255ce5b9.mp4",
+        "bytes": 2025081
       },
       "poster": {
-        "key": "videos/prompts/arena/314a5cd871.jpg",
-        "bytes": 54304
+        "key": "videos/prompts/arena/8a490caf09.jpg",
+        "bytes": 104946
       }
     },
     "/skills/arena/": {
@@ -728,16 +728,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/interrogate/dc5a3f91ee.webm",
-        "bytes": 1554963
+        "key": "videos/prompts/interrogate/a13575709c.webm",
+        "bytes": 2614231
       },
       "mp4": {
-        "key": "videos/prompts/interrogate/5ee03e5c83.mp4",
-        "bytes": 1615659
+        "key": "videos/prompts/interrogate/ccb940236c.mp4",
+        "bytes": 1931775
       },
       "poster": {
-        "key": "videos/prompts/interrogate/1c911f0509.jpg",
-        "bytes": 56561
+        "key": "videos/prompts/interrogate/91a6eaac34.jpg",
+        "bytes": 106557
       }
     },
     "/skills/interrogate/": {
@@ -754,16 +754,16 @@
         }
       },
       "webm": {
-        "key": "videos/prompts/swarm/480b3b6ae5.webm",
-        "bytes": 1868695
+        "key": "videos/prompts/swarm/a4d49b5244.webm",
+        "bytes": 2547864
       },
       "mp4": {
-        "key": "videos/prompts/swarm/06a161f150.mp4",
-        "bytes": 1881905
+        "key": "videos/prompts/swarm/ea58575c09.mp4",
+        "bytes": 1886270
       },
       "poster": {
-        "key": "videos/prompts/swarm/38748ad79d.jpg",
-        "bytes": 52577
+        "key": "videos/prompts/swarm/66ff9873fd.jpg",
+        "bytes": 101526
       }
     },
     "/skills/swarm/": {

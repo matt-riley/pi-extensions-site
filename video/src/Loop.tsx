@@ -1,6 +1,6 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { GUARDS, RING_FIRST, RING_STEP } from "./guards";
-import { theme } from "./theme";
+import { halftone, theme } from "./theme";
 
 // Shots 3 and 9 share one picture: the five commands you type in a row, and a ring of guards you
 // don't type around them. Shot 3 draws it; shot 9 lights the guards one at a time.
@@ -43,7 +43,7 @@ function Row({ dim, frame, fps, drawn }: { dim: number; frame: number; fps: numb
               top: ROW_Y - 2,
               width: (x2 - x1) * p,
               height: 4,
-              background: theme.amber,
+              background: theme.tealDeep,
               opacity: 0.8 * (1 - dim * 0.5),
             }}
           />
@@ -68,10 +68,10 @@ function Row({ dim, frame, fps, drawn }: { dim: number; frame: number; fps: numb
             <div
               style={{
                 font: `600 34px ${theme.mono}`,
-                color: theme.termFg,
-                background: "#1a1d22",
-                border: `2px solid ${theme.termBorder}`,
-                borderRadius: 12,
+                color: theme.ink,
+                background: theme.cream,
+                boxShadow: `6px 6px 0 ${theme.teal}`,
+                border: `2px solid ${theme.ink}`,
                 padding: "16px 0",
               }}
             >
@@ -81,7 +81,7 @@ function Row({ dim, frame, fps, drawn }: { dim: number; frame: number; fps: numb
               style={{
                 marginTop: 18,
                 fontSize: 28,
-                color: theme.termMuted,
+                color: theme.muted,
                 opacity: word,
                 fontFamily: theme.sans,
               }}
@@ -105,7 +105,7 @@ function Ring({ draw, solid }: { draw: number; solid: boolean }) {
         height={RING.h}
         rx={RING.r}
         fill="none"
-        stroke={theme.amber}
+        stroke={theme.tealDeep}
         strokeOpacity={solid ? 0.55 : 0.4}
         strokeWidth={3}
         pathLength={1}
@@ -120,7 +120,7 @@ function Ring({ draw, solid }: { draw: number; solid: boolean }) {
           height={RING.h}
           rx={RING.r}
           fill="none"
-          stroke={theme.night}
+          stroke={theme.paper}
           strokeWidth={5}
           strokeDasharray="10 14"
         />
@@ -150,16 +150,15 @@ function Caption({ label, text, show }: { label?: string; text: string; show: nu
         <div
           style={{
             font: `600 30px ${theme.mono}`,
-            color: theme.night,
-            background: theme.amber,
+            color: theme.paper,
+            background: theme.tealDeep,
             padding: "8px 18px",
-            borderRadius: 8,
           }}
         >
           pi-{label}
         </div>
       ) : null}
-      <div style={{ fontSize: 44, color: theme.termFg, fontWeight: 500 }}>{text}</div>
+      <div style={{ fontSize: 48, color: theme.ink, fontFamily: theme.display, fontWeight: 800 }}>{text}</div>
     </div>
   );
 }
@@ -176,7 +175,7 @@ export function LoopIntro() {
     extrapolateLeft: "clamp",
   });
   return (
-    <AbsoluteFill style={{ background: theme.night, opacity: out }}>
+    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(118, 91, 167, 0.15)")}`, opacity: out }}>
       <Ring draw={ring} solid={false} />
       <div
         style={{
@@ -184,9 +183,9 @@ export function LoopIntro() {
           left: RING.x + RING.r,
           top: RING.y - 22,
           padding: "0 14px",
-          background: theme.night,
+          background: theme.paper,
           font: `600 28px ${theme.mono}`,
-          color: theme.amber,
+          color: theme.tealDeep,
           opacity: label,
         }}
       >
@@ -216,7 +215,7 @@ export function GuardRing() {
     extrapolateLeft: "clamp",
   });
   return (
-    <AbsoluteFill style={{ background: theme.night, opacity: Math.min(enter, out) }}>
+    <AbsoluteFill style={{ background: `${theme.paper} ${halftone("rgba(118, 91, 167, 0.15)")}`, opacity: Math.min(enter, out) }}>
       <Ring draw={1} solid />
       <Row dim={1} frame={frame} fps={fps} drawn />
       {GUARDS.map((guard, i) => {
@@ -239,12 +238,11 @@ export function GuardRing() {
               style={{
                 font: `600 28px ${theme.mono}`,
                 padding: "10px 20px",
-                borderRadius: 10,
-                background: isActive ? theme.amber : theme.night,
-                color: isActive ? theme.night : t >= FIRST + i * STEP ? theme.amber : theme.termMuted,
-                border: `2px solid ${t >= FIRST + i * STEP ? theme.amber : theme.termBorder}`,
+                background: isActive ? theme.orange : theme.cream,
+                color: isActive ? theme.ink : t >= FIRST + i * STEP ? theme.tealDeep : theme.muted,
+                border: `2px solid ${t >= FIRST + i * STEP ? theme.tealDeep : theme.ink}`,
                 transform: `scale(${1 + (isActive && !finale ? 0.08 * lit : 0)})`,
-                boxShadow: isActive ? "0 0 40px rgb(255 176 0 / 0.45)" : "none",
+                boxShadow: isActive ? `6px 6px 0 ${theme.violet}` : "none",
               }}
             >
               {guard.name}

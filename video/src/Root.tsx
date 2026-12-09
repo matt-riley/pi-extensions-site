@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { Audio, Composition, Sequence, Series, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Composition, Sequence, Series, staticFile } from "remotion";
 import { TitleCard } from "./Cards";
 import { GuardRing, LoopIntro } from "./Loop";
 import { Terminal } from "./Terminal";
-import { FPS } from "./theme";
+import { VideoFonts } from "./VideoFonts";
+import { FPS, theme } from "./theme";
 import { PageShort, pageShortMetadata } from "./PageShort";
 import { SCRIPTED_NOTE, type PageDefinition } from "./page-timeline";
 
@@ -49,16 +50,19 @@ function draw(shot: Shot): ReactNode {
 // Each shot with its narration (vo/script.json, voiced by ElevenLabs into public/vo/<shot>.mp3).
 function Intro() {
   return (
-    <Series>
-      {SHOTS.map((shot, i) => (
-        <Series.Sequence key={i} durationInFrames={shot.frames}>
-          {draw(shot)}
-          <Sequence from={sec(VO_LEAD)}>
-            <Audio src={staticFile(`vo/${shot.vo}.mp3`)} />
-          </Sequence>
-        </Series.Sequence>
-      ))}
-    </Series>
+    <AbsoluteFill style={{ background: theme.paper }}>
+      <VideoFonts />
+      <Series>
+        {SHOTS.map((shot, i) => (
+          <Series.Sequence key={i} durationInFrames={shot.frames}>
+            {draw(shot)}
+            <Sequence from={sec(VO_LEAD)}>
+              <Audio src={staticFile(`vo/${shot.vo}.mp3`)} />
+            </Sequence>
+          </Series.Sequence>
+        ))}
+      </Series>
+    </AbsoluteFill>
   );
 }
 

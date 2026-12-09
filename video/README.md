@@ -101,6 +101,11 @@ npm run publish -- / /absolute/path/intro.mp4 # explicit rendered master
 npm run publish -- /extensions/guardrail/    # out/extensions/guardrail.mp4
 ```
 
+For a visual refresh of a published video, pass `--visual-refresh` with the
+re-rendered master. Use the same demonstration, narration, and shot timing.
+The publisher carries forward the existing captions, source provenance and
+skill links, and rejects a different running time.
+
 The publisher encodes VP9/Opus WebM, H.264/AAC MP4 with faststart, and a title-card
 JPEG; hashes each file; skips objects already present with the expected size; and
 uploads missing objects with the public headers above. Encodes are cached under
