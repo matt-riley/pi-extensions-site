@@ -41,7 +41,7 @@ export function PageShort({ pagePath, page, recording }: Props) {
       <VideoFonts />
       <Series>
         <Series.Sequence name="Title" durationInFrames={title} premountFor={fps}>
-          <TitleCard kicker="pi-extensions" title={page.title} line={page.line} note={SCRIPTED_NOTE} />
+          <TitleCard kicker="pi-extensions" title={page.title} line={page.line} note={page.recordingNote ?? SCRIPTED_NOTE} />
           <Narration voice={recording.voice.title} />
         </Series.Sequence>
         <Series.Sequence name="Terminal demo" durationInFrames={scene} premountFor={fps}>

@@ -20,7 +20,7 @@ import {
   renderPage,
 } from "./site/template.mjs";
 import { ROBOTS_TXT, renderMarkdownHeaders, renderSitemap } from "./site/seo.mjs";
-import { captionAsset, readVideoManifest, validateVideoManifest, videoEntry, videoSourcePath } from "./site/videos.mjs";
+import { captionAsset, readVideoManifest, validateVideoManifest, videoEntry, videoSourcePath, videoUsesSourceIds } from "./site/videos.mjs";
 
 const CONTENT_URL = `https://github.com/${CONTENT_REPO}.git`;
 const SITE_ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -267,7 +267,7 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
       if (url === "/") continue;
       const entry = videoEntry(videos, url);
       const page = pagesByUrl.get(url);
-      const hasSourceIds = url.startsWith("/prompts/") || url.startsWith("/skills/");
+      const hasSourceIds = videoUsesSourceIds(url);
       if (!hasSourceIds && !url.startsWith("/extensions/")) continue;
       const recorded = hasSourceIds ? entry.recorded.sources :
         { [videoSourcePath(page)]: entry.recorded.package_tree };

@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.720
+Budget lets you put a limit on
+how far an agent run can go.
+
+2
+00:00:07.400 --> 00:00:12.090
+Set a turn cap with slash budget,
+then give the agent a task.
+
+3
+00:00:12.090 --> 00:00:17.010
+When it reaches the cap and asks
+to run another tool, Pi pauses.
+
+4
+00:00:17.010 --> 00:00:23.160
+You can raise the cap, allow this run to
+continue, or stop before the tool runs.
+
+5
+00:00:28.200 --> 00:00:30.760
+Set a cap for the work you’re doing.
+
+6
+00:00:30.760 --> 00:00:33.960
+When Pi pauses, you
+decide what happens next.

@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.720
+Here’s how to add the extension collection
+to Pi and check that it loaded.
+
+2
+00:00:07.400 --> 00:00:12.086
+Clone the collection into Pi’s
+agent extensions directory,
+
+3
+00:00:12.086 --> 00:00:17.256
+then run npm install there. At
+the Pi prompt, type slash reload.
+
+4
+00:00:17.256 --> 00:00:23.800
+Use slash plan start to turn on Plan Mode,
+then slash plan exit when you’re done.
+
+5
+00:00:31.767 --> 00:00:33.954
+Once a collection command responds,
+
+6
+00:00:33.954 --> 00:00:37.767
+you’re ready to choose an extension
+or try the full workflow.

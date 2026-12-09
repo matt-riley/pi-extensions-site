@@ -1,0 +1,48 @@
+{
+  "title": "Recover",
+  "line": "Resume with a record of the interrupted turn.",
+  "terminalTitle": "pi — greet",
+  "beats": [
+    {
+      "cue": "read",
+      "caption": "The first tool completes before the session is cut off."
+    },
+    {
+      "cue": "resume",
+      "caption": "Resume the same Pi session."
+    },
+    {
+      "cue": "note",
+      "caption": "Recover reports what finished and what may have partly run."
+    },
+    {
+      "cue": "check",
+      "caption": "Inspect the current state before repeating an action."
+    }
+  ],
+  "aside": {
+    "from": "note",
+    "to": "check",
+    "kicker": "pi-recover",
+    "title": "Recovery note",
+    "note": "Captured from the model request after resuming."
+  },
+  "takeaway": {
+    "title": "Check before retrying",
+    "line": "Inspect any action listed as possibly unfinished."
+  },
+  "narration": {
+    "title": {
+      "text": "If Pi stops mid-turn, Recover records where it left off.",
+      "generation_id": "7Xp4BMHK3P4D9kDRSZOm"
+    },
+    "scene": {
+      "text": "Here, a read finishes and a second tool starts before the session is cut off. Resume that session and ask what to check. Recover adds a note naming the completed call and the one that may have only partly run.",
+      "generation_id": "hKjYPrUsdhiRscAQFEud"
+    },
+    "takeaway": {
+      "text": "Check the current state before repeating an interrupted action. Recover gives you the context to decide.",
+      "generation_id": "d4bJT1mJlMN4Ord2mIsS"
+    }
+  }
+}

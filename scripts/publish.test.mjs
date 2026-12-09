@@ -312,3 +312,15 @@ test("a visual refresh preserves recording provenance and captions", async (t) =
     /must preserve the published running time/);
   assert.equal(f.uploads.length, 6);
 });
+
+test("publishes Getting Started with provenance for the root README", async (t) => {
+  const f = await fixture(t);
+  const master = path.join(f.root, "video/out/getting-started.mp4");
+  await writeFile(master, "getting-started master");
+  await writeFile(master.replace(/\.mp4$/, ".en.vtt"), vtt);
+  const { entry } = await publishVideo({ ...f, master, pageUrl: "/getting-started/" });
+  const readme = (await run("git", ["-C", f.contentDir, "rev-parse", "HEAD:README.md"])).stdout.trim();
+  assert.deepEqual(entry.recorded, { content_sha: f.sha, sources: { "README.md": readme } });
+  assert.equal(entry.captions, "video/captions/getting-started.en.vtt");
+  assert.equal(f.uploads.length, 3);
+});

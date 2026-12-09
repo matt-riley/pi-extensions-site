@@ -1,0 +1,41 @@
+{
+  "title": "Checkpoint",
+  "line": "Inspect or undo the changes from an agent turn.",
+  "terminalTitle": "pi — greet",
+  "beats": [
+    {
+      "cue": "edit",
+      "caption": "Checkpoint saves the tree before the first edit."
+    },
+    {
+      "cue": "diff",
+      "caption": "`/diff-turn` shows what changed since the checkpoint."
+    },
+    {
+      "cue": "undo",
+      "caption": "`/undo` previews the restore and asks you to confirm."
+    },
+    {
+      "cue": "restored",
+      "caption": "The working tree matches the checkpoint again."
+    }
+  ],
+  "takeaway": {
+    "title": "Review before restoring",
+    "line": "Use `/diff-turn` before confirming `/undo`."
+  },
+  "narration": {
+    "title": {
+      "text": "Checkpoint saves the working tree before an agent’s first edit in a turn.",
+      "generation_id": "O2gBhUGzJ6nV9Zlig8Dn"
+    },
+    "scene": {
+      "text": "Here the agent changes the greeting. Slash diff turn shows what changed since the checkpoint. Slash undo previews the restore, then waits for you to confirm. A second diff shows the working tree is back where it started.",
+      "generation_id": "wk8q2lNVM2PoSytaLNXI"
+    },
+    "takeaway": {
+      "text": "Inspect the change before you undo it. You can restore the turn without making a temporary commit.",
+      "generation_id": "socxjKTFUcnbu463k5Du"
+    }
+  }
+}

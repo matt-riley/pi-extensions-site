@@ -5,6 +5,7 @@ export type PageDefinition = {
   title: string;
   line: string;
   terminalTitle: string;
+  recordingNote?: string;
   beats: Beat[];
   aside?: Omit<Aside, "body">;
   takeaway: { title: string; line: string };

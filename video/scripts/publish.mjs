@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { discover } from "../../scripts/build-site.mjs";
-import { readVideoManifest, validateVideoManifest, videoSourcePath } from "../../scripts/site/videos.mjs";
+import { readVideoManifest, validateVideoManifest, videoSourcePath, videoUsesSourceIds } from "../../scripts/site/videos.mjs";
 
 const SITE_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const ORIGIN = "https://pi-extensions-media.mattriley.tools";
@@ -79,7 +79,7 @@ export async function publishVideo({
         recorded.package_tree = null;
       } else if (pageUrl.startsWith("/extensions/")) {
         recorded.package_tree = await git(["-C", contentDir, "rev-parse", `${contentSha}:${videoSourcePath(byUrl.get(pageUrl))}`]);
-      } else if (pageUrl.startsWith("/prompts/") || pageUrl.startsWith("/skills/")) {
+      } else if (videoUsesSourceIds(pageUrl)) {
         recorded.sources = {};
         for (const url of [pageUrl, ...aliases]) {
           const source = videoSourcePath(byUrl.get(url));
