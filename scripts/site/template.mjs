@@ -143,7 +143,7 @@ export function renderPage({ model, current, title, description, content, build,
     <link rel="icon" href="${FAVICON}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,60,1&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700..900,60,1;1,9..144,700..900,60,1&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
     <link rel="stylesheet" href="${assetUrl("style.css", build)}" />
   </head>
   <body>

@@ -162,6 +162,15 @@ svg {
   font: 600 0.875rem/1.4 var(--sans);
 }
 
+.repo,
+.content .button {
+  box-shadow: var(--shadow-ink-sm);
+  transition:
+    translate var(--duration-fast) var(--ease-press),
+    box-shadow var(--duration-fast) var(--ease-press),
+    background-color var(--duration-fast) var(--ease-press);
+}
+
 .repo::after {
   content: " ↗";
   content: " ↗" / "";
@@ -252,7 +261,10 @@ svg {
   padding: 0.22rem 0.75rem;
   border-left: 2px solid transparent;
   color: var(--muted);
-  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+  transition:
+    color var(--duration-fast) var(--ease-press),
+    border-color var(--duration-fast) var(--ease-press),
+    background-color var(--duration-fast) var(--ease-press);
 }
 
 .nav-group a {
@@ -387,7 +399,7 @@ svg {
   text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: text-decoration-color 0.15s;
+  transition: text-decoration-color var(--duration-fast) var(--ease-press);
 }
 
 .content p a:hover,
@@ -517,7 +529,9 @@ svg {
   font-weight: 900;
   overflow-wrap: normal;
   text-wrap: initial;
-  text-shadow: 2px -1px 0 var(--ink-teal), -2px 2px 0 var(--ink-violet);
+  text-shadow:
+    2px -1px 0 color-mix(in srgb, var(--ink-teal) 28%, transparent),
+    -2px 2px 0 color-mix(in srgb, var(--ink-orange) 25%, transparent);
 }
 
 .hero h1 b {
@@ -568,8 +582,6 @@ svg {
   background: var(--ink-orange);
   color: var(--fg);
   font: 700 0.95rem/1.4 var(--sans);
-  box-shadow: var(--shadow-ink-sm);
-  transition: translate var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .button::after {
@@ -936,11 +948,11 @@ svg {
   right: 0.25rem;
   color: var(--accent);
   font: 600 1rem/1.5 var(--mono);
-  transition: translate var(--duration-fast);
+  transition: translate var(--duration-fast) var(--ease-press);
 }
 
 .content .catalogue-list a:is(:hover, :focus-visible) {
-  border-color: var(--accent);
+  border-top-color: var(--accent);
   background: var(--ink-teal-tint);
 }
 
@@ -1253,7 +1265,10 @@ svg {
   border-bottom: 1px solid var(--border-strong);
   color: var(--fg);
   text-decoration: none;
-  transition: color 0.15s, border-color 0.15s, padding 0.15s;
+  transition:
+    color var(--duration-fast) var(--ease-press),
+    border-color var(--duration-fast) var(--ease-press),
+    padding var(--duration-fast) var(--ease-press);
 }
 
 .links a::after {
@@ -1261,7 +1276,7 @@ svg {
   content: "→" / "";
   color: var(--muted);
   font-family: var(--mono);
-  transition: color 0.15s;
+  transition: color var(--duration-fast) var(--ease-press);
 }
 
 .content .links a:hover {
