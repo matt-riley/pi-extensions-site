@@ -19,4 +19,4 @@ Sleep 400ms
 # cue: notes
 Sleep 5100ms
 # cue: answer
-Sleep 9s
+Sleep 2800ms

@@ -27,4 +27,4 @@ Sleep 700ms
 Enter
 Sleep 1500ms
 # cue: summary
-Sleep 4s
+Sleep 2500ms

@@ -19,4 +19,4 @@ Sleep 4500ms
 Enter
 Sleep 600ms
 # cue: draft
-Sleep 13s
+Sleep 3600ms

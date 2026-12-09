@@ -18,4 +18,4 @@ Sleep 1650ms
 # cue: read
 Sleep 2600ms
 # cue: write
-Sleep 17s
+Sleep 9100ms

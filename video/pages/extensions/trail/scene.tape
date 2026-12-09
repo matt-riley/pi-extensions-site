@@ -17,4 +17,4 @@ Sleep 2600ms
 # cue: row
 Sleep 2400ms
 # cue: stored
-Sleep 11s
+Sleep 6800ms

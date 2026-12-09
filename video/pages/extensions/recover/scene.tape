@@ -32,4 +32,4 @@ Sleep 1350ms
 # cue: note
 Sleep 4800ms
 # cue: check
-Sleep 6500ms
+Sleep 2800ms

@@ -17,4 +17,4 @@ Sleep 2250ms
 # cue: definition
 Sleep 4200ms
 # cue: answer
-Sleep 9s
+Sleep 2500ms

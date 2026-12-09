@@ -22,4 +22,4 @@ Sleep 5600ms
 # cue: rubric
 Sleep 4600ms
 # cue: result
-Sleep 7900ms
+Sleep 2300ms

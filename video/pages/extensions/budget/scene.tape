@@ -23,4 +23,4 @@ Down 2
 Sleep 400ms
 # cue: stop
 Enter
-Sleep 8s
+Sleep 4700ms

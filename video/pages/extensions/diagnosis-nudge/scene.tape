@@ -17,4 +17,4 @@ Sleep 1900ms
 # cue: nudge
 Sleep 5s
 # cue: read
-Sleep 9s
+Sleep 5100ms

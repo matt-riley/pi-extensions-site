@@ -17,4 +17,4 @@ Sleep 2500ms
 # cue: result
 Sleep 2600ms
 # cue: next
-Sleep 11s
+Sleep 3900ms

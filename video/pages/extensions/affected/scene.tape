@@ -18,4 +18,4 @@ Sleep 1200ms
 # cue: report
 Sleep 7s
 # cue: draft
-Sleep 6s
+Sleep 2200ms

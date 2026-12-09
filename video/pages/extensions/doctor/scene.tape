@@ -18,4 +18,4 @@ Sleep 550ms
 # cue: report
 Sleep 6s
 # cue: check
-Sleep 9s
+Sleep 2800ms

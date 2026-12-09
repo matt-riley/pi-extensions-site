@@ -18,4 +18,4 @@ Sleep 1400ms
 # cue: violation
 Sleep 6s
 # cue: rule
-Sleep 8s
+Sleep 2100ms

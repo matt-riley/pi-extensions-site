@@ -327,3 +327,37 @@ test("publishes Getting Started with provenance for the root README", async (t) 
   assert.equal(entry.captions, "video/captions/getting-started.en.vtt");
   assert.equal(f.uploads.length, 3);
 });
+
+test("a pacing trim publishes retimed captions and preserves the original capture", async (t) => {
+  const f = await fixture(t);
+  const pageUrl = "/extensions/guardrail/";
+  const { entry: original } = await publishVideo({ ...f, pageUrl });
+  const manifestFile = path.join(f.root, "video/manifest.json");
+  const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
+  const recorded = { content_sha: "a".repeat(40), package_tree: "b".repeat(40) };
+  const verified = { content_sha: "c".repeat(40), package_tree: "d".repeat(40) };
+  Object.assign(manifest.videos[pageUrl], { recorded, verified });
+  await writeFile(manifestFile, JSON.stringify(manifest));
+
+  const master = path.join(f.root, "video/out/extensions/guardrail.mp4");
+  const captions = vtt.replace("00:02.000", "00:01.800");
+  await writeFile(master, "trimmed master");
+  await writeFile(master.replace(/\.mp4$/, ".en.vtt"), captions);
+  const execute = async (binary, args) => {
+    if (binary === "ffprobe") return { stdout: JSON.stringify({ format: { duration: "38.2" } }) };
+    if (binary === "ffmpeg") {
+      await writeFile(args.at(-1), "trimmed " + path.extname(args.at(-1)));
+      return { stdout: "" };
+    }
+    return f.execute(binary, args);
+  };
+  const { entry, uploaded } = await publishVideo({ ...f, pageUrl, execute, trim: true });
+  assert.equal(entry.seconds, 38.2);
+  assert.notEqual(entry.mp4.key, original.mp4.key);
+  assert.deepEqual(entry.recorded, recorded);
+  assert.deepEqual(entry.verified, verified);
+  assert.deepEqual(entry.poster, original.poster);
+  assert.equal(uploaded.length, 2);
+  assert.equal(await readFile(path.join(f.root, entry.captions), "utf8"), captions);
+  await assert.rejects(publishVideo({ ...f, pageUrl, trim: true }), /must shorten the published video/);
+});

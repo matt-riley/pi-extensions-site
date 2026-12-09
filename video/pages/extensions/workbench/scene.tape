@@ -22,4 +22,4 @@ Enter
 Sleep 800ms
 # cue: draft
 Type " How is the greeting tested?"
-Sleep 9s
+Sleep 4400ms

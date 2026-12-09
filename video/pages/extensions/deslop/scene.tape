@@ -17,4 +17,4 @@ Sleep 1600ms
 # cue: nudge
 Sleep 4900ms
 # cue: rewrite
-Sleep 9s
+Sleep 2800ms

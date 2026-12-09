@@ -19,4 +19,4 @@ Sleep 4950ms
 # cue: check
 Sleep 2850ms
 # cue: result
-Sleep 11100ms
+Sleep 2100ms

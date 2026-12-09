@@ -21,4 +21,4 @@ Sleep 5200ms
 # cue: verified
 Sleep 1300ms
 # cue: summary
-Sleep 4s
+Sleep 2300ms

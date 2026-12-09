@@ -24,4 +24,4 @@ Sleep 300ms
 # cue: approve
 Sleep 2500ms
 # cue: report
-Sleep 4500ms
+Sleep 3100ms
