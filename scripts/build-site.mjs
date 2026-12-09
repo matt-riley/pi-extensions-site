@@ -293,8 +293,12 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
       }
     }
     // Assets copied into dist/assets/, read up front so every page links them by content hash.
+    const [tokens, style, cover] = await Promise.all(
+      ["tokens.css", "style.css", "art/cover.webp"].map((file) => readFile(new URL(`./site/${file}`, import.meta.url))),
+    );
     const assets = new Map([
-      ["style.css", await readFile(new URL("./site/style.css", import.meta.url))],
+      ["style.css", Buffer.concat([tokens, style])],
+      ["art/cover.webp", cover],
     ]);
     for (const entry of Object.values(videos.videos)) {
       if (entry.shared_from) continue;
@@ -350,7 +354,7 @@ export async function build({ source, root = SITE_ROOT, out } = {}) {
     await write("_headers", renderMarkdownHeaders(model));
     await write("index.html", renderLanding({ model, build: built, video: videos.videos["/"], mediaOrigin: videos.origin }));
     await write("404.html", renderNotFound({ model, build: built }));
-    // Only the stylesheet and captions are local assets; video encodes and posters live on R2.
+    // Video encodes and posters live on R2.
     for (const [file, data] of assets) await write(`assets/${file}`, data);
     return { ...built, urls: model.pages.map((page) => page.url) };
   } finally {

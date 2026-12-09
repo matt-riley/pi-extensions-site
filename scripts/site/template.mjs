@@ -5,17 +5,17 @@ const SITE_REPO = "matt-riley/pi-extensions-site";
 export const CONTENT_REPO = "matt-riley/pi-extensions";
 export const SITE_URL = "https://pi-extensions.mattriley.tools";
 const SITE_NAME = "pi-extensions";
-// One π drawn as three strokes: the brand mark, the favicon and the hero watermark.
+// One π drawn as three strokes for the wordmark, favicon and 404 page.
 const PI_PATHS =
   "<path d='M16 40c5-11 11-14 21-14h47'/><path d='M42 26v34c0 10-4 16-13 18'/><path d='M66 26v37c0 11 6 16 17 12'/>";
 const piMark = (className) =>
   `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${PI_PATHS}</svg>`;
 const FAVICON =
   "data:image/svg+xml," +
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0d0f'/>" +
-  `<g fill='none' stroke='%23ffb000' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'>${PI_PATHS}</g></svg>`;
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ff6c2f'/>" +
+  `<g fill='none' stroke='%231a1917' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'>${PI_PATHS}</g></svg>`;
 
-// "3" followed by `count` decimals of π (Machin's formula), the texture behind the hero and footer.
+// "3" followed by `count` decimals of π (Machin's formula), the footer texture.
 function piDigits(count) {
   const scale = 10n ** BigInt(count + 10);
   const arctanInverse = (x) => {
@@ -30,7 +30,7 @@ function piDigits(count) {
   };
   return (16n * arctanInverse(5n) - 4n * arctanInverse(239n)).toString().slice(0, count + 1);
 }
-const PI_DECIMALS = piDigits(1400).slice(1);
+const PI_DECIMALS = piDigits(320).slice(1);
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -141,6 +141,9 @@ export function renderPage({ model, current, title, description, content, build,
     <meta name="description" content="${escapeHtml(description)}" />
     ${metadata}
     <link rel="icon" href="${FAVICON}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,60,1&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
     <link rel="stylesheet" href="${assetUrl("style.css", build)}" />
   </head>
   <body>
@@ -155,7 +158,7 @@ ${content}
       </main>
     </div>
     <footer class="footer">
-      <p class="footer-digits" aria-hidden="true">3.${PI_DECIMALS.slice(0, 320)}</p>
+      <p class="footer-digits" aria-hidden="true">3.${PI_DECIMALS}</p>
       <p class="footer-meta">
 ${footer(build)}
       </p>
@@ -165,73 +168,93 @@ ${footer(build)}
 `;
 }
 
-// Dim the shared "pi-" prefix so the distinguishing part of each name leads.
-function cardName(label) {
+// Set the shared "pi-" prefix in mono while the extension name leads.
+function extensionName(label) {
   return label.startsWith("pi-") ? `<span>pi-</span>${escapeHtml(label.slice(3))}` : escapeHtml(label);
 }
 
-export function renderLanding({ model, build, video, mediaOrigin }) {
-  const cards = model.extensions
-    .map(
-      (extension) => `        <li class="card">
+function extensionEntry(extension) {
+  return `        <li class="extension-entry">
           <a href="${escapeHtml(extension.url)}">
-            <h3>${cardName(extension.label)}</h3>
+            <h4>${extensionName(extension.label)}</h4>
             <p>${escapeHtml(extension.description)}</p>
           </a>
-        </li>`,
-    )
-    .join("\n");
-  const linkList = (items, getLabel) =>
+        </li>`;
+}
+
+function renderExtensionIndex(extensions) {
+  const spreads = [];
+  for (const extension of extensions) {
+    const initial = extension.label.replace(/^pi-/i, "").charAt(0).toUpperCase();
+    let range = "Other";
+    if (/^[A-Z]$/.test(initial)) {
+      range = initial < "E" ? "A–D" : initial < "Q" ? "E–P" : "Q–Z";
+    }
+    if (spreads.at(-1)?.range !== range) spreads.push({ range, entries: [] });
+    spreads.at(-1).entries.push(extension);
+  }
+  const layouts = { "A–D": "opening", "E–P": "inset" };
+  return spreads.map(({ range, entries }) => `        <div class="extension-spread extension-spread--${layouts[range] ?? "index"}">
+          <h3 class="range-heading">${range}</h3>
+          <ul class="catalogue-list extension-list" role="list">
+${entries.map(extensionEntry).join("\n")}
+          </ul>
+        </div>`).join("\n");
+}
+
+export function renderLanding({ model, build, video, mediaOrigin }) {
+  const linkList = (items, renderLabel) =>
     items.length === 0
       ? ""
-      : `\n${items.map((item) => `        <li>${link(item.url, getLabel(item))}</li>`).join("\n")}`;
-  const linkSection = (id, heading, items, getLabel) => `      <section class="index" id="${id}">
+      : `\n${items.map((item) => `        <li><a href="${escapeHtml(item.url)}">${renderLabel(item)}</a></li>`).join("\n")}`;
+  const commandLabel = (label, title) =>
+    `<code>${escapeHtml(label)}</code>${title ? ` <span class="entry-separator">—</span> <span class="entry-title">${escapeHtml(title)}</span>` : ""}`;
+  const linkSection = (id, heading, items, renderLabel) => `      <section class="index catalogue" id="${id}">
         <h2>${heading} <span class="tally">${items.length}</span></h2>
-        <ul class="links">${linkList(items, getLabel)}
+        <ul class="catalogue-list reference-list" role="list">${linkList(items, renderLabel)}
         </ul>
       </section>`;
   const count = (items, noun, id) =>
     `<li><a href="#${id}"><b>${items.length}</b> ${noun}${items.length === 1 ? "" : "s"}</a></li>`;
   const content = `      <section class="hero">
-        <p class="hero-digits" aria-hidden="true"><b>3.14159</b>${PI_DECIMALS.slice(5)}</p>
-        ${piMark("hero-mark")}
-        <h1><b>pi</b>-extensions</h1>
-        <div class="hero-body">
-          <div class="hero-intro">
-            <p class="lede">${escapeHtml(model.description)}</p>
-            <p class="hero-links">
-              <a class="button" href="/getting-started/">Getting started</a>
-              <a class="button ghost" href="https://github.com/${CONTENT_REPO}">Source</a>
-            </p>
-            <ul class="stats">
-              ${count(model.extensions, "extension", "extensions")}
-              ${count(model.prompts, "prompt", "prompts")}
-              ${count(model.skills, "skill", "skills")}
-              ${count(model.guides, "guide", "guides")}
-            </ul>
+        <div class="hero-intro">
+          <h1><b>pi-</b><span>extensions</span></h1>
+          <p class="lede">${escapeHtml(model.description)}</p>
+          <p class="hero-links">
+            <a class="button" href="/getting-started/">Getting started</a>
+            <a class="button ghost" href="https://github.com/${CONTENT_REPO}">Source</a>
+          </p>
+        </div>
+        <figure class="hero-art">
+          <div class="hero-print">
+            <img src="${assetUrl("art/cover.webp", build)}" width="1200" height="900" alt="" fetchpriority="high" />
           </div>
-          <div class="terminal">
-            <p class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>install</span></p>
-            <pre><code><span class="line">git clone https://github.com/${CONTENT_REPO} \\
+        </figure>
+        <div class="terminal">
+          <p class="terminal-bar">Install</p>
+          <pre><code><span class="line">git clone https://github.com/${CONTENT_REPO} \\
     ~/.pi/agent/extensions/pi-extensions</span>
 <span class="line">cd ~/.pi/agent/extensions/pi-extensions &amp;&amp; npm install</span></code></pre>
-            <p class="terminal-note">Then run <code>/reload</code> in pi. See Getting started for prompt and skill setup.</p>
-          </div>
+          <p class="terminal-note">Then run <code>/reload</code> in pi. See Getting started for prompt and skill setup.</p>
         </div>
+        <ul class="stats">
+          ${count(model.extensions, "extension", "extensions")}
+          ${count(model.prompts, "prompt", "prompts")}
+          ${count(model.skills, "skill", "skills")}
+          ${count(model.guides, "guide", "guides")}
+        </ul>
       </section>
 ${video ? `      <section class="index" id="intro">
         <h2>See it in two minutes</h2>
         ${renderPageVideo(video, mediaOrigin, build, "One feature from <code>/plan</code> to <code>/ship</code>, recorded in real pi with the collection loaded. The model's replies are scripted, so every take is the same.")}
       </section>\n` : ""}
-      <section class="index" id="extensions">
+      <section class="index catalogue" id="extensions">
         <h2>Extensions <span class="tally">${model.extensions.length}</span></h2>
-        <ul class="cards">
-${cards}
-        </ul>
+${renderExtensionIndex(model.extensions)}
       </section>
-${linkSection("prompts", "Prompts", model.prompts, (prompt) => `${prompt.label} — ${prompt.title}`)}
-${linkSection("skills", "Skills", model.skills, (skill) => (skill.title && skill.title !== skill.label ? `${skill.label} — ${skill.title}` : skill.label))}
-${linkSection("guides", "Guides", model.guides, (guide) => guide.title)}`;
+${linkSection("prompts", "Prompts", model.prompts, (prompt) => commandLabel(prompt.label, prompt.title))}
+${linkSection("skills", "Skills", model.skills, (skill) => commandLabel(skill.label, skill.title === skill.label ? "" : skill.title))}
+${linkSection("guides", "Guides", model.guides, (guide) => `<span class="entry-title">${escapeHtml(guide.title)}</span>`)}`;
   return renderPage({
     model,
     current: "/",

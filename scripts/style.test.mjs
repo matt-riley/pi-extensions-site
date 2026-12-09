@@ -75,15 +75,12 @@ const topBlocks = parseBlocks(css);
 const narrowBlocks = findMediaBlocks(topBlocks, "(max-width: 900px)");
 const wideMarginBlocks = findMediaBlocks(topBlocks, "(max-width: 1380px)");
 
-test("body and .hero clip horizontal overflow and .hero h1 fits narrow viewports", () => {
+test("body and .hero clip decorative horizontal overflow", () => {
   const bodyRule = findDeclarations(topBlocks, "body");
   assert.match(bodyRule, /\boverflow-x:\s*clip\s*;/);
 
   const heroRule = findDeclarations(topBlocks, ".hero");
   assert.match(heroRule, /\boverflow-x:\s*clip\s*;/);
-
-  const heroHeadingRule = findDeclarations(topBlocks, ".hero h1");
-  assert.match(heroHeadingRule, /clamp\(\s*1\.85rem\s*,\s*9\.2vw\s*,\s*7\.4rem\s*\)/);
 
   const wideHeadingMarkerRule = findDeclarations(
     wideMarginBlocks,
@@ -142,8 +139,7 @@ test("decorative pseudo-element content rules include fallback content followed 
     [topBlocks, ".content h3[id]::before", '"###"'],
     [topBlocks, ".button::after", '" →"'],
     [topBlocks, ".button.ghost::after", '" ↗"'],
-    [topBlocks, ".card a::before", "counter(card, decimal-leading-zero)"],
-    [topBlocks, ".card a::after", '"→"'],
+    [topBlocks, ".extension-entry a::after, .reference-list a::after", '"→"'],
     [topBlocks, ".links a::after", '"→"'],
     [narrowBlocks, ".nav-toggle-label::after", '"+"'],
     [narrowBlocks, ".nav-toggle:checked + .nav-toggle-label::after", '"−"'],
