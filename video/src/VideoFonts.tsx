@@ -13,6 +13,7 @@ export function VideoFonts() {
 
   useEffect(() => {
     Promise.all([
+      document.fonts.load("400 232px Anton"),
       document.fonts.load('800 104px "Fraunces Variable"'),
       document.fonts.load('500 44px "Space Grotesk Variable"'),
       document.fonts.load('400 22px "IBM Plex Mono"'),

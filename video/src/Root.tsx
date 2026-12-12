@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Audio, Composition, Sequence, Series, staticFile } from "remotion";
-import { TitleCard } from "./Cards";
-import { GuardRing, LoopIntro } from "./Loop";
-import { Terminal } from "./Terminal";
+import { Contents, Cover, FeatureClip } from "./Feature";
 import { VideoFonts } from "./VideoFonts";
 import { FPS, theme } from "./theme";
 import { PageShort, pageShortMetadata } from "./PageShort";
-import { SCRIPTED_NOTE, type PageDefinition } from "./page-timeline";
+import { type PageDefinition } from "./page-timeline";
 
 // Webpack discovers page definitions at bundle time, including folders added after the intro.
 declare const require: {
@@ -20,30 +18,11 @@ import { SHOTS, TOTAL_FRAMES, VO_LEAD, sec, type Shot } from "./timeline.ts";
 
 function draw(shot: Shot): ReactNode {
   switch (shot.kind) {
-    case "clip":
-      return <Terminal clip={shot.clip!} frames={shot.frames} />;
-    case "title":
-      return (
-        <TitleCard
-          kicker="pi-extensions"
-          title="Ship a feature without babysitting the agent"
-          line="Five commands you type. A handful of guards you don't."
-          note={SCRIPTED_NOTE}
-        />
-      );
-    case "loop":
-      return <LoopIntro />;
-    case "ring":
-      return <GuardRing />;
-    case "close":
-      return (
-        <TitleCard
-          kicker="pi-extensions.mattriley.tools"
-          title="/plan → /workflow → /review → /ship"
-          mono
-          line="Clone it into ~/.pi/agent/extensions and run /reload."
-        />
-      );
+    case "clip": return <FeatureClip shot={shot} />;
+    case "title": return <Cover />;
+    case "loop": return <Contents />;
+    case "ring": return <Contents guards />;
+    case "close": return <Cover closing />;
   }
 }
 

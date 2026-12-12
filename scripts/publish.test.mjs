@@ -235,7 +235,7 @@ test("refuses a dirty content checkout rather than recording misleading provenan
 
 test("publishes the intro under its own namespace with no package tree", async (t) => {
   const f = await fixture(t);
-  await writeFile(path.join(f.root, "video/out/intro.mp4"), "intro master");
+  await writeFile(path.join(f.root, "video/out/ship-a-feature.mp4"), "intro master");
   const execute = async (binary, args, options) => {
     if (args[0]?.endsWith("scripts/captions.ts")) {
       await writeFile(args[1], vtt);
@@ -243,7 +243,16 @@ test("publishes the intro under its own namespace with no package tree", async (
     }
     return f.execute(binary, args, options);
   };
-  const result = await publishVideo({ ...f, execute, pageUrl: "/" });
+  await assert.rejects(publishVideo({ ...f, execute, pageUrl: "/" }), /master duration/);
+  assert.equal(f.uploads.length, 0);
+  const { TOTAL_FRAMES } = await import("../video/src/timeline.ts");
+  const { FPS } = await import("../video/src/theme.ts");
+  const result = await publishVideo({ ...f, pageUrl: "/", execute: (binary, args, options) => {
+    if (binary !== "ffprobe") return execute(binary, args, options);
+    assert.equal(args.at(-1), path.join(f.root, "video/out/ship-a-feature.mp4"));
+    return { stdout: JSON.stringify({ format: { duration: TOTAL_FRAMES / FPS } }) };
+  } });
+  assert.deepEqual(result.entry.chapters.map(c => c.label), ["/plan", "/workflow", "/review", "/ship", "/retro"]);
   assert.equal(f.uploads.length, 3);
   assert.equal(result.entry.recorded.package_tree, null);
   assert.equal(result.entry.captions, "video/captions/intro.en.vtt");

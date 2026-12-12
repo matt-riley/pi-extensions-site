@@ -55,6 +55,15 @@ export async function validateVideoManifest(manifest, pageUrls, { root = SITE_RO
       }
       continue;
     }
+    if (entry.chapters !== undefined) {
+      if (page !== "/" || !Array.isArray(entry.chapters) || !entry.chapters.length ||
+          entry.chapters.some((chapter, i, list) => !object(chapter) ||
+            typeof chapter.label !== "string" || !/^\/[a-z-]+$/.test(chapter.label) ||
+            !Number.isFinite(chapter.start) || chapter.start < 0 || chapter.start >= entry.seconds ||
+            (i > 0 && chapter.start <= list[i - 1].start))) {
+        fail(`${page}: expected ordered intro chapters within the video duration`);
+      }
+    }
     const prefix = page === "/" ? "videos/intro/" : `videos${page}`;
     for (const [field, ext] of [["webm", "webm"], ["mp4", "mp4"], ["poster", "jpg"]]) {
       const asset = entry[field];

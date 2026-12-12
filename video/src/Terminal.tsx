@@ -34,7 +34,7 @@ function useAside(clip: Clip) {
 }
 
 /** The recorded clip in a window frame, with captions, highlights and an aside driven by cues. */
-export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
+export function Terminal({ clip, frames, press = false }: { clip: Clip; frames: number; press?: boolean }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = useClipTime(clip);
@@ -56,7 +56,7 @@ export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
   const cam = camera(clip, t, fps, left, scale, aside);
 
   return (
-    <AbsoluteFill style={{ background: theme.paper, fontFamily: theme.sans, opacity: exit }}>
+    <AbsoluteFill style={{ background: press ? theme.ink : theme.paper, fontFamily: theme.sans, opacity: press ? 1 : exit }}>
       <AbsoluteFill style={{ transformOrigin: cam.origin, transform: cam.transform }}>
         <div
           style={{
@@ -66,7 +66,7 @@ export function Terminal({ clip, frames }: { clip: Clip; frames: number }) {
             width,
             overflow: "hidden",
             border: `2px solid ${theme.ink}`,
-            boxShadow: `5px 5px 0 ${theme.teal}`,
+            boxShadow: `5px 5px 0 ${press ? theme.orange : theme.teal}`,
             transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + enter * 0.04})`,
             opacity: enter,
           }}

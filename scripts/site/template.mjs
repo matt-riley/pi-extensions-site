@@ -5,7 +5,7 @@ const SITE_REPO = "matt-riley/pi-extensions-site";
 export const CONTENT_REPO = "matt-riley/pi-extensions";
 export const SITE_URL = "https://pi-extensions.mattriley.tools";
 const SITE_NAME = "pi-extensions";
-// One π drawn as three strokes for the wordmark, favicon and 404 page.
+// One π drawn as three strokes for the favicon and 404 page.
 const PI_PATHS =
   "<path d='M16 40c5-11 11-14 21-14h47'/><path d='M42 26v34c0 10-4 16-13 18'/><path d='M66 26v37c0 11 6 16 17 12'/>";
 const piMark = (className) =>
@@ -52,10 +52,12 @@ function navGroup(title, items, current) {
     .join("\n");
   const proseClass = title === "Guides" ? " nav-group-prose" : "";
   return `      <section class="nav-group${proseClass}">
-        <h2>${escapeHtml(title)}</h2>
+        <details${items.some(item => item.url === current) ? " open" : ""}>
+        <summary>${escapeHtml(title)} <span>${items.length}</span></summary>
         <ul>
 ${entries}
         </ul>
+        </details>
       </section>`;
 }
 
@@ -102,13 +104,16 @@ export function assetUrl(file, build) {
 
 export function renderPageVideo(entry, origin, build, caption = "") {
   if (!entry) return "";
-  const media = (asset) => escapeHtml(`${origin}/${asset.key}`);
+  const media = (asset) => escapeHtml(origin === null ? assetUrl(asset.key, build) : `${origin}/${asset.key}`);
+  const chapters = entry.chapters?.map(({ label, start }) =>
+    `<button type="button" data-seek="${Number(start)}">${escapeHtml(label)}</button>`).join(" ");
   return `<figure class="page-video">
           <video controls preload="none" playsinline width="1920" height="1080" poster="${media(entry.poster)}">
-            <source src="${media(entry.webm)}" type="video/webm" />
+            ${entry.webm ? `<source src="${media(entry.webm)}" type="video/webm" />` : ""}
             <source src="${media(entry.mp4)}" type="video/mp4" />
             <track kind="captions" src="${escapeHtml(assetUrl(captionAsset(entry), build))}" srclang="en" label="English (narration)" />
-          </video>${caption ? `\n          <figcaption>${caption}</figcaption>` : ""}
+          </video>
+          ${chapters ? `<div hidden class="chapters" aria-label="Video chapters" role="group">Jump to ${chapters}</div>` : ""}${caption ? `\n          <figcaption>${caption}</figcaption>` : ""}
         </figure>`;
 }
 
@@ -144,14 +149,25 @@ export function renderPage({ model, current, title, description, content, build,
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700..900,60,1;1,9..144,700..900,60,1&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
+    ${current === "/" ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" />' : ""}
     <link rel="stylesheet" href="${assetUrl("style.css", build)}" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="topbar">
-      <a class="brand" href="/">${piMark("brand-mark")}<span><b>pi</b>-extensions</span></a>
+      <a class="brand" href="/"><span><b>pi</b>-extensions</span></a>
+      <a class="start-link" href="/getting-started/">Getting started</a>
+      <a class="jump-link" href="/#extensions">Extensions</a>
+      <a class="jump-link" href="/#guides">Guides</a>
       <a class="repo" href="https://github.com/${CONTENT_REPO}">GitHub</a>
+      <a class="find-link" href="/#find" aria-label="Find in catalogue"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg> Find<span>…</span></a>
     </header>
+    ${current === "/" ? `<script defer src="${assetUrl("search.js", build)}"></script>
+    <dialog aria-label="Search the catalogue">
+      <form method="dialog"><input type="search" aria-label="Find in catalogue" placeholder="Find a command or topic" autofocus /><button>Close</button></form>
+      <p role="status"></p>
+      <div class="matches"></div>
+    </dialog>` : ""}
     <div class="shell${sidebar ? "" : " wide"}">
 ${sidebar}      <main class="content" id="main-content">
 ${content}
@@ -216,26 +232,30 @@ export function renderLanding({ model, build, video, mediaOrigin }) {
       </section>`;
   const count = (items, noun, id) =>
     `<li><a href="#${id}"><b>${items.length}</b> ${noun}${items.length === 1 ? "" : "s"}</a></li>`;
+  const available = new Set([...model.extensions, ...model.prompts].map(item => item.url));
+  const steps = [
+    ["/plan", "/extensions/plan-mode/"],
+    ["/workflow", "/prompts/workflow/"],
+    ["/review", "/prompts/review/"],
+    ["/ship", "/prompts/ship/"],
+    ["/retro", "/prompts/retro/"],
+  ].filter(([, url]) => available.has(url))
+    .map(([label, url]) => link(url, label, "/"))
+    .join(" ");
   const content = `      <section class="hero">
-        <div class="hero-intro">
-          <h1><b>pi-</b><span>extensions</span></h1>
-          <p class="lede">${escapeHtml(model.description)}</p>
-          <p class="hero-links">
-            <a class="button" href="/getting-started/">Getting started</a>
-            <a class="button ghost" href="https://github.com/${CONTENT_REPO}">Source</a>
-          </p>
-        </div>
-        <figure class="hero-art">
-          <div class="hero-print">
-            <img src="${assetUrl("art/cover.webp", build)}" width="1200" height="900" alt="" fetchpriority="high" />
-          </div>
-        </figure>
-        <div class="terminal">
-          <p class="terminal-bar">Install</p>
-          <pre><code><span class="line">git clone https://github.com/${CONTENT_REPO} \\
-    ~/.pi/agent/extensions/pi-extensions</span>
-<span class="line">cd ~/.pi/agent/extensions/pi-extensions &amp;&amp; npm install</span></code></pre>
-          <p class="terminal-note">Then run <code>/reload</code> in pi. See Getting started for prompt and skill setup.</p>
+        <h1 aria-label="pi-extensions">
+          <svg viewBox="0 0 1000 164" aria-hidden="true" focusable="false">
+            <text x="1" y="146" textLength="990" lengthAdjust="spacingAndGlyphs">pi-extensions</text>
+          </svg>
+        </h1>
+        <img class="cover-art" src="${assetUrl("art/cover.webp", build)}" width="1536" height="1024" alt="" fetchpriority="high" />
+        <div class="lead">
+          <div class="folio"><i>No. 01</i> <a href="#install">Install ↓</a></div>
+          <p>${escapeHtml(model.description)}</p>
+          <a class="lead-story" href="${video ? "#intro" : "/getting-started/"}">
+            <em>From /plan <br />to /ship</em>
+            <span>${video ? "Watch the workflow" : "Getting started"} ↗</span>
+          </a>
         </div>
         <ul class="stats">
           ${count(model.extensions, "extension", "extensions")}
@@ -244,10 +264,37 @@ export function renderLanding({ model, build, video, mediaOrigin }) {
           ${count(model.guides, "guide", "guides")}
         </ul>
       </section>
-${video ? `      <section class="index" id="intro">
-        <h2>See it in two minutes</h2>
-        ${renderPageVideo(video, mediaOrigin, build, "One feature from <code>/plan</code> to <code>/ship</code>, recorded in real pi with the collection loaded. The model's replies are scripted, so every take is the same.")}
-      </section>\n` : ""}
+${video ? `      <section id="intro">
+        <div class="paste-up">
+          <img src="${assetUrl("art/xerox.webp", build)}" width="1536" height="1024" loading="lazy" alt="" />
+          <h2><span>Ship a</span> <span>feature</span></h2>
+        </div>
+        <div class="workflow">
+          <div>
+            <p>Watch Pi plan a change, check the code and ask before pushing.</p>
+            ${steps ? `<nav aria-label="Workflow commands">${steps}</nav>` : ""}
+          </div>
+          ${renderPageVideo(video, mediaOrigin, build, "Recorded in Pi with scripted model replies.")}
+        </div>
+      </section>
+` : ""}
+      <section id="install">
+        <div>
+          <h2>Install</h2>
+          <div class="hero-links">
+            <a class="button" href="/getting-started/">Getting started</a>
+            <a class="button ghost" href="https://github.com/${CONTENT_REPO}">Source</a>
+          </div>
+        </div>
+        <div class="terminal">
+          <p class="terminal-bar">Terminal</p>
+          <pre><code><span class="line">git clone https://github.com/${CONTENT_REPO} \\
+    ~/.pi/agent/extensions/pi-extensions</span>
+<span class="line">cd ~/.pi/agent/extensions/pi-extensions &amp;&amp; npm install</span></code></pre>
+          <p class="terminal-note">Then run <code>/reload</code> in pi. See Getting started for prompt and skill setup.</p>
+        </div>
+      </section>
+      <div id="find"><a href="#extensions">Browse the catalogue ↓</a></div>
       <section class="index catalogue" id="extensions">
         <h2>Extensions <span class="tally">${model.extensions.length}</span></h2>
 ${renderExtensionIndex(model.extensions)}

@@ -7,12 +7,6 @@
   },
   "lines": [
     {
-      "shot": "cold-open",
-      "text": "An agent fixes a typo, then tries to force push to main. Guardrail stops it, and asks you first. You say no, and it tells you so.",
-      "generation_id": "GuuNPmU7mqZDXKXKo5Dl",
-      "file": "public/vo/cold-open.mp3"
-    },
-    {
       "shot": "title",
       "text": "Let's ship a feature with pi extensions.",
       "generation_id": "4MrH3hPATm2HIrDv1B94",
@@ -30,6 +24,13 @@
       "text": "Start with slash plan. The agent can read, but it can't edit. When a decision is really yours, it asks. Then it writes the plan, including how it'll be checked. And nothing changes until you approve it.",
       "generation_id": "f3o4OUVAvB8ceKjc3jVG",
       "file": "public/vo/plan.mp3"
+    },
+    {
+      "shot": "workflow",
+      "text": "With the plan approved, run slash workflow. We want the shout flag to print the whole greeting in capitals. Pi reads the plan, adds a test, and tries the change. That first test fails. Now we know exactly what to fix.",
+      "spoken": "With the plan approved, run slash workflow. We want the shout flag to print the whole greeting in capitals. Pie reads the plan, adds a test, and tries the change. That first test fails. Now we know exactly what to fix.",
+      "generation_id": "g6Ps4wbm7uM4lOr7fw86",
+      "file": "public/vo/workflow.mp3"
     },
     {
       "shot": "build",
@@ -54,6 +55,13 @@
       "text": "Slash ship checks again, commits only the files it should, and pushes once. Guardrail still asks, and this time, you say yes. And it's honest: passing locally isn't passing on CI.",
       "generation_id": "8fPQnf2tkvc7fSp8n2x7",
       "file": "public/vo/ship.mp3"
+    },
+    {
+      "shot": "retro",
+      "text": "Finally, slash retro. What did we miss? The unit test passed, but the command line greeted the flag instead of Ada. Check for an existing note, then save the lesson once. Next time, test the actual command, too.",
+      "spoken": "Finally, slash retro. What did we miss? The unit test passed, but the command line greeted the flag instead of Ada. Check for an existing note, then save the lesson once. Next time, test the actual command, too.",
+      "generation_id": "CgrLKsm29KJJ3OrSwAbd",
+      "file": "public/vo/retro.mp3"
     },
     {
       "shot": "ring",

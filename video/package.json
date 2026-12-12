@@ -8,17 +8,20 @@
     "cues": "node scripts/cues.mjs",
     "vo": "node scripts/vo-durations.mjs",
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Intro out/intro.mp4",
+    "render": "npm run render:intro",
     "captions": "node scripts/captions.ts",
     "publish": "node scripts/publish.mjs",
     "prune": "node scripts/prune.mjs",
     "page": "node scripts/page.mjs",
-    "narrate": "node scripts/narrate.mjs"
+    "narrate": "node scripts/narrate.mjs",
+    "preview:intro": "node scripts/preview-intro.ts && node ../.pi/verify/seo.mjs ../dist",
+    "render:intro": "remotion render src/index.ts Intro out/ship-a-feature.mp4 --crf=17 --audio-bitrate=192k"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "2.81.0",
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/anton": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.2",
     "@remotion/cli": "4.0.548",
     "react": "19.3.1",

@@ -24,7 +24,7 @@ export async function publishVideo({
   }
   const name = pageUrl === "/" ? "intro" : pageUrl.slice(1, -1);
   const videoDir = path.join(root, "video");
-  const masterFile = master ? path.resolve(master) : path.join(videoDir, "out", `${name}.mp4`);
+  const masterFile = master ? path.resolve(master) : path.join(videoDir, "out", pageUrl === "/" ? "ship-a-feature.mp4" : `${name}.mp4`);
   const lock = path.join(videoDir, ".publish.lock");
   try {
     await mkdir(lock);
@@ -103,6 +103,13 @@ export async function publishVideo({
       throw new Error("--trim must shorten the published video");
     }
     const entry = { captions: `video/captions/${name}.en.vtt`, seconds, recorded };
+    if (pageUrl === "/" && !reuseRecording) {
+      const { introChapters, TOTAL_FRAMES, sec } = await import("../src/timeline.ts");
+      if (sec(seconds) !== TOTAL_FRAMES) throw new Error("Intro master duration does not match the current timeline");
+      entry.chapters = introChapters();
+    } else if (visualRefresh && previous.chapters) {
+      entry.chapters = previous.chapters;
+    }
     if (reuseRecording && previous.verified) entry.verified = previous.verified;
     const assets = [];
     const webmSpeed = reuseRecording
@@ -113,7 +120,7 @@ export async function publishVideo({
       ["mp4", "mp4", "video/mp4", ["-c:v", "libx264", "-preset", reuseRecording ? "fast" : "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]],
       ["poster", "jpg", "image/jpeg", ["-frames:v", "1", "-q:v", "3"]],
     ];
-    const posterSecond = pageUrl === "/" ? "13.2" : "1";
+    const posterSecond = pageUrl === "/" ? "2" : "1";
     const masterHash = HASH(await readFile(masterFile));
     const recipeHash = HASH(JSON.stringify({ encodes, posterSecond })).slice(0, 16);
     const cache = path.join(videoDir, "out/.publish", masterHash, recipeHash);

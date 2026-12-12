@@ -1,4 +1,25 @@
-# Storyboard: "Shipping a feature with pi-extensions"
+# Ship a feature
+
+The 2m43s cut follows one change to greet, from the plan to a regression test worth remembering.
+The film opens on the command itself. The guardrail test is excluded.
+
+| Start (rounded) | Action |
+| --- | --- |
+| 0:00 | Title and five-command contents |
+| 0:16 | /plan asks whether to capitalise the whole greeting and waits for approval |
+| 0:38 | /workflow reads the plan and implements the first attempt |
+| 0:56 | /until retries the failing test |
+| 1:12 | done-gate prompts verification |
+| 1:28 | /review catches the CLI bug and checks the fix |
+| 1:46 | /ship verifies, commits and pushes to a local remote with approval |
+| 2:03 | /retro checks for a duplicate and records the CLI lesson in a local demo file |
+| 2:22 | Six guards and the closing greeting |
+
+The terminal uses scripted responses. See `src/timeline.ts` for frame timings.
+The English narration captions and chapter markers use that same timeline.
+
+## Archive of the original storyboard
+
 
 **Viewer:** someone who uses pi (or a similar coding agent) and is deciding whether to install the
 collection. **Promise:** five commands carry a feature from idea to pushed branch, while guards

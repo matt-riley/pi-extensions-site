@@ -10,9 +10,13 @@ npm install
 npm run tapes     # record tapes/*.tape into public/clips/, then write each clip's cue times
 npm run studio    # preview and scrub the composition in the browser
 npm run vo        # measure public/vo/*.mp3 after replacing a narration take
-npm run render    # write out/intro.mp4
-npm run publish -- / # encode and upload the intro, then update manifest.json and captions/
+npm run render:intro   # write out/ship-a-feature.mp4
+npm run preview:intro  # add chapters, captions and poster, then rebuild local ../dist
 ```
+
+Review `out/ship-a-feature.chaptered.mp4` or serve the rebuilt site. A normal site build restores
+the published media. Only when releasing, use `npm run publish -- / out/ship-a-feature.mp4`
+to encode and upload the new master and update the manifest and captions together.
 
 Needs `vhs`, `pi`, `ffmpeg` and `ffprobe` on `PATH`. `PI_EXTENSIONS_DIR` names the pi-extensions checkout to
 load (default `~/.pi/agent/extensions/pi-extensions`).
@@ -96,7 +100,7 @@ delete it with `npx wrangler r2 object delete <bucket>/<key> --remote`.
 ### Publish a rendered video
 
 ```sh
-npm run publish -- /                         # out/intro.mp4
+npm run publish -- /                         # out/ship-a-feature.mp4
 npm run publish -- / /absolute/path/intro.mp4 # explicit rendered master
 npm run publish -- /extensions/guardrail/    # out/extensions/guardrail.mp4
 ```
@@ -123,7 +127,9 @@ cached files. A repeat publish reuses the encodes and uploads nothing.
 Install the root dependencies too (`cd .. && npm ci`): the publisher reuses the
 site's page discovery so it can reject page URLs absent from the pinned content.
 
-Intro captions come from the existing narration timeline. Per-page masters need
+Both render commands write the same intro master. The publisher checks its duration against the
+timeline before uploading. Intro captions and chapter links come from that timeline.
+Chapter times travel with the published manifest entry so previews cannot change the live cut. Per-page masters need
 a `.en.vtt` sidecar beside the master, such as `out/extensions/guardrail.en.vtt`.
 Narrated per-page renders produce these sidecars. Captions are staged and
 validated before uploads, then copied to `captions/<kind>/<slug>.en.vtt` (or
@@ -171,10 +177,10 @@ videos follow the page H1; the intro stays in the homepage's existing section.
 Pages absent from the manifest have no player. The scripted-model note stays
 under the intro.
 
-Captions stay on the site origin and use content-hashed `?v=` URLs. Run
-`npm run captions` to regenerate `captions/intro.en.vtt` from the narration timeline;
-the publisher generates the same captions in staging. Captions are off by default
-because the intro also burns them into the video.
+Captions stay on the site origin and use content-hashed `?v=` URLs. Use
+`npm run captions -- out/ship-a-feature.en.vtt` for review. The publisher generates the
+same captions in staging. Keep the published track paired with its original movie until release.
+The narration track is optional and separate from the on-screen terminal annotations.
 
 After every publish, run `npm run verify:media` **from the repo root** to check
 public HTTPS responses, content types, sizes, immutable headers and seeking.

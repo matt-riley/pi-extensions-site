@@ -5,8 +5,10 @@
   "done-gate": 12.4,
   "loop": 10.64,
   "plan": 15.04,
+  "retro": 15.44,
   "review": 12.32,
   "ring": 14.08,
   "ship": 13.76,
-  "title": 2.64
+  "title": 2.64,
+  "workflow": 15.6
 }

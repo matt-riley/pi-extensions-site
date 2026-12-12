@@ -1,3 +1,5 @@
+import workflowCues from "../public/clips/workflow.cues.json" with { type: "json" };
+import retroCues from "../public/clips/retro.cues.json" with { type: "json" };
 import buildCues from "../public/clips/build.cues.json" with { type: "json" };
 import doneGateCues from "../public/clips/done-gate.cues.json" with { type: "json" };
 import doneGateHidden from "../public/clips/done-gate.hidden.json" with { type: "json" };
@@ -213,4 +215,19 @@ export const ship = clip("ship", shipCues, [
     caption: "Passed locally is not passed on CI, and it says so.",
     highlight: { x: 28, y: 575, w: 1544, h: 180 },
   },
+]);
+
+export const workflow = clip("workflow", workflowCues, [
+  { cue: "prompt", caption: "Run `/workflow` against the approved plan." },
+  { cue: "read", caption: "Read the plan and inspect the greeting." },
+  { cue: "test", caption: "The new test expects the whole greeting in capitals." },
+  { cue: "result", caption: "First run failed. The greeting still uses mixed case.",
+    highlight: { x: 35, y: 637, w: 970, h: 115 } },
+]);
+export const retro = clip("retro", retroCues, [
+  { cue: "prompt", caption: "Run `/retro` to capture the missed case." },
+  { cue: "read", caption: "The CLI now greets Ada correctly." },
+  { cue: "test", caption: "Check for an existing note before saving." },
+  { cue: "result", caption: "Keep one lesson. Test argument order at the command line.",
+    highlight: { x: 34, y: 595, w: 1250, h: 150 } },
 ]);

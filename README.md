@@ -20,8 +20,10 @@ skill changes the site with no index to maintain.
 | `docs/*.md` H1 and first prose paragraph | Guide titles and descriptions at `/guides/<file>/` |
 
 Relative links between those files become site links; links to anything else (source files,
-directories) point at the pinned commit on GitHub; external links are left alone. The landing page
-is a card grid of extensions, sorted by package name. Markdown headings get unique
+directories) point at the pinned commit on GitHub; external links are left alone. The landing page leads with a featured workflow and lists every extension alphabetically.
+Its Find dialog searches the rendered catalogue locally, with no search service or duplicate index.
+Without JavaScript, Find jumps to the catalogue. Documentation pages use native disclosure controls
+and open the group containing the current page. Markdown headings get unique
 anchor IDs, so links to sections work on the site too.
 
 Every page also gets a plain-Markdown copy at `<page>/index.md` (frontmatter removed, links to

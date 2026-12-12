@@ -3,22 +3,44 @@
   "videos": {
     "/": {
       "captions": "video/captions/intro.en.vtt",
-      "seconds": 133.333333,
+      "seconds": 163.333333,
       "recorded": {
-        "content_sha": "e1e4e1ed72b862321062a1c16b7b80947a734eab",
+        "content_sha": "9b69feb1a4927ca6ab8ac8866b0fba0ef4315d79",
         "package_tree": null
       },
+      "chapters": [
+        {
+          "label": "/plan",
+          "start": 15.633
+        },
+        {
+          "label": "/workflow",
+          "start": 37.967
+        },
+        {
+          "label": "/review",
+          "start": 87.533
+        },
+        {
+          "label": "/ship",
+          "start": 106.333
+        },
+        {
+          "label": "/retro",
+          "start": 123.167
+        }
+      ],
       "webm": {
-        "key": "videos/intro/91cdefaaa6.webm",
-        "bytes": 13279269
+        "key": "videos/intro/a9cdade6a7.webm",
+        "bytes": 11311919
       },
       "mp4": {
-        "key": "videos/intro/4df08e7ee5.mp4",
-        "bytes": 8913575
+        "key": "videos/intro/319632f867.mp4",
+        "bytes": 10832155
       },
       "poster": {
-        "key": "videos/intro/0882d59303.jpg",
-        "bytes": 230415
+        "key": "videos/intro/d548cff5c2.jpg",
+        "bytes": 343748
       }
     },
     "/extensions/guardrail/": {

@@ -1,3 +1,4 @@
+import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import assert from "node:assert/strict";
@@ -257,6 +258,9 @@ test("the landing page embeds R2 intro assets and ships only same-origin caption
   assert.match(video, /preload="none"/, "video bytes are not preloaded");
   const manifest = JSON.parse(await readFile(new URL("../video/manifest.json", import.meta.url), "utf8"));
   const intro = manifest.videos["/"];
+  const controls = new JSDOM(landing).window.document.querySelectorAll(".chapters button");
+  assert.deepEqual([...controls].map(button => ({ label: button.textContent, start: Number(button.dataset.seek) })),
+    intro.chapters ?? []);
   for (const [field, type] of [["webm", "video/webm"], ["mp4", "video/mp4"]]) {
     assert.ok(video.includes(`<source src="${manifest.origin}/${intro[field].key}" type="${type}"`));
   }
@@ -423,10 +427,12 @@ test("every internal link points at a generated file", async (t) => {
   assert.ok(checked > 20, `checked ${checked} internal links`);
 });
 
-test("frontmatter is stripped, tables render and prompts get a heading", async (t) => {
+test("frontmatter is stripped, code and tables are focusable and prompts get a heading", async (t) => {
   const { root, source, out } = await fixture(t);
+  await write(source, "packages/alpha/README.md", ALPHA + "\n~~~sh\npi --help\n~~~\n");
   await build({ root, source, out });
   const alpha = await readFile(path.join(out, "extensions/alpha/index.html"), "utf8");
+  assert.ok(alpha.includes('<pre tabindex="0"><code class="language-sh">pi --help'));
   assert.match(alpha, /<div class="table-scroll" tabindex="0" role="region" aria-label="Table">\s*<table>[\s\S]*?<\/table>\s*<\/div>/);
 
   const prompt = await readFile(path.join(out, "prompts/thing/index.html"), "utf8");
@@ -862,4 +868,67 @@ test("a shared short embeds on both pages and warns on both source changes", asy
   delete manifest.videos["/prompts/thing/"];
   await write(root, "video/manifest.json", JSON.stringify(manifest));
   await assert.rejects(build({ root, source, out }), /shared_from must reference a canonical prompt video/);
+});
+
+test("the cover, workflow and local search use published catalogue entries", async (t) => {
+  const { root, source, out } = await fixture(t);
+  await write(source, "prompts/ship.md", "---\ndescription: Ship changes\n---\nShip.\n");
+  await build({ root, source, out });
+  const dom = new JSDOM(await readFile(path.join(out, "index.html"), "utf8"), {
+    url: "https://example.test/", runScripts: "outside-only",
+  });
+  t.onTestFinished(() => dom.window.close());
+  const { document, Event } = dom.window;
+  const select = (selector) => document.querySelector(selector);
+  assert.equal(select("h1").textContent.trim(), "pi-extensions");
+  assert.equal(select(".lead-story").hash, "#intro");
+  assert.deepEqual([...document.querySelectorAll(".workflow a")].map(a => a.pathname), ["/prompts/ship/"]);
+  assert.match(select(".paste-up img").src, /xerox\.webp\?v=[a-f0-9]{10}$/);
+  assert.match(select("script").src, /search\.js\?v=[a-f0-9]{10}$/);
+  dom.window.eval(await readFile(path.join(out, "assets/search.js"), "utf8"));
+  const input = select("dialog input");
+  for (const [query, url] of [["DOES alpha", "/extensions/alpha/"], ["/ship", "/prompts/ship/"], ["unknown", undefined]]) {
+    input.value = query;
+    input.dispatchEvent(new Event("input"));
+    assert.equal(select(".matches a")?.pathname, url);
+  }
+  const doc = new JSDOM(await readFile(path.join(out, "extensions/alpha/index.html"), "utf8"));
+  assert.equal(doc.window.document.querySelectorAll("details[open]").length, 1);
+  assert.ok(doc.window.document.querySelector('details[open] [aria-current="page"]'));
+  doc.window.close();
+});
+
+test("the intro expands on play, respects the chosen size through pauses and resets on end", async (t) => {
+  const { root, source, out } = await fixture(t);
+  await build({ root, source, out });
+  const dom = new JSDOM(await readFile(path.join(out, "index.html"), "utf8"), { runScripts: "outside-only" });
+  t.onTestFinished(() => dom.window.close());
+  const { document, Event } = dom.window;
+  const player = document.querySelector("#intro video");
+  player.scrollIntoView = vi.fn();
+  dom.window.eval(await readFile(path.join(out, "assets/search.js"), "utf8"));
+  const toggle = document.querySelector(".player-size");
+  const wide = () => player.closest(".workflow").classList.contains("wide");
+  assert.ok(toggle.hidden && !wide());
+  player.dispatchEvent(new Event("play"));
+  player.dispatchEvent(new Event("pause"));
+  assert.ok(!toggle.hidden && wide());
+  toggle.click();
+  player.dispatchEvent(new Event("play"));
+  assert.ok(!wide());
+  toggle.click();
+  assert.ok(wide());
+  player.dispatchEvent(new Event("ended"));
+  assert.ok(toggle.hidden && !wide());
+});
+
+test("the build rejects reversed or out-of-range intro chapter links", async (t) => {
+  const { root, source, out } = await fixture(t);
+  const manifest = JSON.parse(await readFile(path.join(root, "video/manifest.json"), "utf8"));
+  const intro = manifest.videos["/"];
+  for (const start of [1, intro.seconds]) {
+    intro.chapters = [{ label: "/plan", start: 2 }, { label: "/workflow", start }];
+    await write(root, "video/manifest.json", JSON.stringify(manifest));
+    await assert.rejects(build({ root, source, out }), /ordered intro chapters/);
+  }
 });

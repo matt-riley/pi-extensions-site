@@ -3,7 +3,7 @@
 // never disagree. No JSX or Remotion imports, so Node can run it directly (type stripping).
 import voDurations from "../public/vo/durations.json" with { type: "json" };
 import { RING_SECONDS } from "./guards.ts";
-import { build, doneGate, guardrail, plan, review, ship, type Clip } from "./scenes.ts";
+import { build, doneGate, workflow, plan, review, ship, retro, type Clip } from "./scenes.ts";
 import { FPS } from "./theme.ts";
 
 export const sec = (s: number) => Math.round(s * FPS);
@@ -38,16 +38,17 @@ const motionShot = (kind: ShotKind, seconds: number, vo: Vo): Shot => ({
 
 /** The storyboard's running order (STORYBOARD.md). */
 export const SHOTS: Shot[] = [
-  clipShot(guardrail, "cold-open"), // 1
-  motionShot("title", 4.5, "title"), // 2
-  motionShot("loop", 10.5, "loop"), // 3
-  clipShot(plan, "plan"), // 4
-  clipShot(build, "build"), // 5
-  clipShot(doneGate, "done-gate"), // 6
-  clipShot(review, "review"), // 7
-  clipShot(ship, "ship"), // 8
-  motionShot("ring", RING_SECONDS, "ring"), // 9
-  motionShot("close", 5, "close"), // 10
+  motionShot("title", 4, "title"),
+  motionShot("loop", 11, "loop"),
+  clipShot(plan, "plan"),
+  clipShot(workflow, "workflow"),
+  clipShot(build, "build"),
+  clipShot(doneGate, "done-gate"),
+  clipShot(review, "review"),
+  clipShot(ship, "ship"),
+  clipShot(retro, "retro"),
+  motionShot("ring", RING_SECONDS, "ring"),
+  motionShot("close", 5.5, "close"),
 ];
 
 export const TOTAL_FRAMES = SHOTS.reduce((sum, shot) => sum + shot.frames, 0);
@@ -60,4 +61,17 @@ export function narration() {
     frame += shot.frames;
     return { vo: shot.vo, start, end: start + voDurations[shot.vo] };
   });
+}
+
+/** Chapter offsets belong to this cut. Publish them with its media so old assets keep their own timings. */
+export function introChapters() {
+  const chapters = [];
+  let frame = 0;
+  for (const { vo, frames } of SHOTS) {
+    if (["plan", "workflow", "review", "ship", "retro"].includes(vo)) {
+      chapters.push({ label: "/" + vo, start: Number((frame / FPS).toFixed(3)) });
+    }
+    frame += frames;
+  }
+  return chapters;
 }

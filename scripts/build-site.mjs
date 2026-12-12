@@ -247,6 +247,10 @@ function renderMarkdown(markdown, rewrite, title) {
       image(token) {
         return `<img src="${escapeHtml(rewrite(token.href, { image: true }))}" alt="${escapeHtml(token.text)}"${titleAttribute(token)}>`;
       },
+      code(token) {
+        // Keyboard users need a focus target to scroll long lines.
+        return Renderer.prototype.code.call(this, token).replace("<pre>", '<pre tabindex="0">');
+      },
       table(token) {
         return `<div class="table-scroll" tabindex="0" role="region" aria-label="Table">\n${Renderer.prototype.table.call(this, token)}</div>\n`;
       },
@@ -257,7 +261,7 @@ function renderMarkdown(markdown, rewrite, title) {
   return /^#\s+/.test(body.trimStart()) ? html : `<h1>${escapeHtml(title)}</h1>\n${html}`;
 }
 
-export async function build({ source, root = SITE_ROOT, out, summaryFile } = {}) {
+export async function build({ source, root = SITE_ROOT, out, summaryFile, introPreview } = {}) {
   if (!out) throw new Error("build needs an output directory");
   const content = source
     ? { dir: path.resolve(source), sha: commitOf(path.resolve(source)) ?? "local" }
@@ -310,12 +314,14 @@ export async function build({ source, root = SITE_ROOT, out, summaryFile } = {})
       }
     }
     // Assets copied into dist/assets/, read up front so every page links them by content hash.
-    const [tokens, style, cover] = await Promise.all(
-      ["tokens.css", "style.css", "art/cover.webp"].map((file) => readFile(new URL(`./site/${file}`, import.meta.url))),
+    const [tokens, style, cover, xerox, search] = await Promise.all(
+      ["tokens.css", "style.css", "art/cover.webp", "art/xerox.webp", "search.js"].map((file) => readFile(new URL(`./site/${file}`, import.meta.url))),
     );
     const assets = new Map([
       ["style.css", Buffer.concat([tokens, style])],
       ["art/cover.webp", cover],
+      ["art/xerox.webp", xerox],
+      ["search.js", search],
     ]);
     for (const entry of Object.values(videos.videos)) {
       if (entry.shared_from) continue;
@@ -324,6 +330,18 @@ export async function build({ source, root = SITE_ROOT, out, summaryFile } = {})
         throw new Error(`${entry.captions}: captions must start with WEBVTT`);
       }
       assets.set(captionAsset(entry), captions);
+    }
+    let intro = videos.videos["/"];
+    if (introPreview) {
+      assets.set("video/feature.mp4", introPreview.movie);
+      assets.set("video/feature.jpg", introPreview.poster);
+      assets.set("video/feature.en.vtt", introPreview.captions);
+      intro = {
+        captions: "video/captions/feature.en.vtt",
+        mp4: { key: "video/feature.mp4" },
+        poster: { key: "video/feature.jpg" },
+        chapters: introPreview.chapters,
+      };
     }
     const hash = (data) => createHash("sha256").update(data).digest("hex").slice(0, 10);
     const built = {
@@ -369,7 +387,7 @@ export async function build({ source, root = SITE_ROOT, out, summaryFile } = {})
     await write("sitemap.xml", renderSitemap(model));
     await write("robots.txt", ROBOTS_TXT);
     await write("_headers", renderMarkdownHeaders(model));
-    await write("index.html", renderLanding({ model, build: built, video: videos.videos["/"], mediaOrigin: videos.origin }));
+    await write("index.html", renderLanding({ model, build: built, video: intro, mediaOrigin: introPreview ? null : videos.origin }));
     await write("404.html", renderNotFound({ model, build: built }));
     // Video encodes and posters live on R2.
     for (const [file, data] of assets) await write(`assets/${file}`, data);
