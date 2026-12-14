@@ -53,7 +53,10 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["mobile", 375, 812
     const { stdout } = await run(process.execPath, [cli, "trace", "--json", output], {
       cwd: root, maxBuffer: 10 * 1024 * 1024,
     });
-    const trace = stdout.trim().split("\n").map((line) => JSON.parse(line));
+    // 0.8.1 ends the JSON trace with an { action, error } record (no metadata)
+    // when no state follows the last action, e.g. at the time limit.
+    const trace = stdout.trim().split("\n").map((line) => JSON.parse(line))
+      .filter((record) => record.metadata !== undefined);
     expect(trace.some((record) => record.metadata.action !== null)).toBe(true);
     expect(trace.flatMap((record) => record.metadata.violations)).toEqual([]);
   }, 125_000);
