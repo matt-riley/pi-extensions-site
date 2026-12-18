@@ -18,7 +18,7 @@
     "render:intro": "remotion render src/index.ts Intro out/ship-a-feature.mp4 --crf=17 --audio-bitrate=192k"
   },
   "dependencies": {
-    "@elevenlabs/elevenlabs-js": "2.81.0",
+    "@elevenlabs/elevenlabs-js": "2.82.0",
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource-variable/space-grotesk": "5.3.1",
     "@fontsource/anton": "5.3.1",
@@ -31,7 +31,7 @@
   "devDependencies": {
     "@types/react": "19.3.3",
     "typescript": "7.0.2",
-    "wrangler": "4.170.0"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "ws": ">=8.23.0"
