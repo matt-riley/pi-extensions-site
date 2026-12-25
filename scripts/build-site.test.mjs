@@ -45,6 +45,10 @@ async function fixture(t) {
   await write(source, "docs/guide.md", "# Guide page\n\nBack to [alpha](../packages/alpha/README.md).\n");
   await write(source, "prompts/thing.md", "---\ndescription: Do the thing\nargument-hint: \"[x]\"\n---\nRun it.\n");
   await write(source, ".agents/skills/z-skill/SKILL.md", "---\nname: z-skill\ndescription: The z skill\n---\n\n# Z skill\n\nBody.\n");
+  await write(source, "schemas/settings.schema.json", JSON.stringify({
+    $id: "https://pi-extensions.mattriley.tools/schemas/settings.schema.json",
+    title: "pi-extensions settings",
+  }) + "\n");
   return { root, source, out: path.join(root, "dist") };
 }
 
@@ -931,4 +935,41 @@ test("the build rejects reversed or out-of-range intro chapter links", async (t)
     await write(root, "video/manifest.json", JSON.stringify(manifest));
     await assert.rejects(build({ root, source, out }), /ordered intro chapters/);
   }
+});
+
+test("the settings schema is published byte-for-byte at /schemas/settings.schema.json", async (t) => {
+  const f = await fixture(t);
+  const schema = Buffer.from(JSON.stringify({
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: "https://pi-extensions.mattriley.tools/schemas/settings.schema.json",
+    title: "pi-extensions settings",
+    type: "object",
+  }, null, 2) + "\n");
+  await write(f.source, "schemas/settings.schema.json", schema);
+  await build({ source: f.source, root: f.root, out: f.out });
+  const published = await readFile(path.join(f.out, "schemas/settings.schema.json"));
+  assert.deepEqual(published, schema);
+  const parsed = JSON.parse(published.toString("utf8"));
+  assert.equal(parsed.$id, "https://pi-extensions.mattriley.tools/schemas/settings.schema.json");
+});
+
+test("a missing or invalid settings schema fails before changing existing build output", async (t) => {
+  const f = await fixture(t);
+  await write(f.source, "schemas/settings.schema.json", JSON.stringify({
+    $id: "https://pi-extensions.mattriley.tools/schemas/settings.schema.json",
+  }));
+  await build({ source: f.source, root: f.root, out: f.out });
+  await rm(path.join(f.source, "schemas/settings.schema.json"));
+  const marker = path.join(f.out, "index.html");
+  const before = await readFile(marker);
+  await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /schemas\/settings\.schema\.json/);
+  assert.deepEqual(await readFile(marker), before);
+
+  await write(f.source, "schemas/settings.schema.json", "{not json");
+  await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /schemas\/settings\.schema\.json/);
+  assert.deepEqual(await readFile(marker), before);
+
+  await write(f.source, "schemas/settings.schema.json", JSON.stringify({ $id: "https://example.com/other.json" }));
+  await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /\$id/);
+  assert.deepEqual(await readFile(marker), before);
 });
