@@ -18,7 +18,7 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}:${{ github.ref }}:check
       cancel-in-progress: true
-    uses: matt-riley/matt-riley-ci/.github/workflows/aube-ci.yml@4619c6135c37e9dd04e0e000466f4ae037c6d6e8 # v4.3.0
+    uses: matt-riley/matt-riley-ci/.github/workflows/aube-ci.yml@71a41ffcb91ba023044b5b5aac35254cb02afd2c # v4.3.0
     with:
       node-version: "26"
       # No lint script in this repo. Unit tests use Vitest; `build` runs
@@ -59,7 +59,7 @@ jobs:
       contents: read
     needs: [check, browser]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    uses: matt-riley/matt-riley-ci/.github/workflows/request-app-deploy.yml@4619c6135c37e9dd04e0e000466f4ae037c6d6e8 # v4.3.0
+    uses: matt-riley/matt-riley-ci/.github/workflows/request-app-deploy.yml@71a41ffcb91ba023044b5b5aac35254cb02afd2c # v4.3.0
     with:
       dispatch-app-id: ${{ vars.INFRA_DISPATCH_APP_ID }}
       app: pi-extensions
