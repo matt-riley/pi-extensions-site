@@ -18,6 +18,7 @@ skill changes the site with no index to maintain.
 | `prompts/*.md` | `/prompts/<file>/` |
 | `.agents/skills/*/SKILL.md` | `/skills/<name>/` |
 | `docs/*.md` H1 and first prose paragraph | Guide titles and descriptions at `/guides/<file>/` |
+| `schemas/settings.schema.json` | Settings JSON Schema at `/schemas/settings.schema.json` |
 
 Relative links between those files become site links; links to anything else (source files,
 directories) point at the pinned commit on GitHub; external links are left alone. The landing page leads with a featured workflow and lists every extension alphabetically.
@@ -31,6 +32,15 @@ other pages pointing at their copies), and `/llms.txt` indexes those copies in t
 [llmstxt.org](https://llmstxt.org/) format so agents can read the docs cheaply. Both are generated
 by `scripts/site/llms.mjs` from the same model as the HTML, and the build fails if a page has no
 copy or is missing from `llms.txt`.
+
+The settings schema is copied byte-for-byte from the pinned `pi-extensions` commit to
+[`/schemas/settings.schema.json`](https://pi-extensions.mattriley.tools/schemas/settings.schema.json),
+which is the `$id` editors use for user and project `pi-extensions.json`. The build fails if that
+file is missing, is not valid JSON, or has a different `$id`. The schema describes settings only:
+secrets stay in environment variables, and a project `.pi/pi-extensions.json` is read only when Pi
+marks the folder trusted. The getting-started page is the upstream `README.md`, so its configuration
+section (user and project files, the trust boundary, secrets, and deprecated `PI_*` / `TYPESAFE_*`
+environment overrides) is published with the pinned commit.
 
 Edit the upstream Markdown and package descriptions to change the writing; do not edit `dist/`.
 Prompts and skills also guide the running agent, so their wording and frontmatter are operational
