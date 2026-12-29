@@ -263,23 +263,26 @@ function renderMarkdown(markdown, rewrite, title) {
 
 const SETTINGS_SCHEMA = "schemas/settings.schema.json";
 const SETTINGS_SCHEMA_ID = "https://pi-extensions.mattriley.tools/schemas/settings.schema.json";
+const GOALS_SCHEMA = "schemas/goals.schema.json";
+const GOALS_SCHEMA_ID = "https://pi-extensions.mattriley.tools/schemas/goals.schema.json";
 
-async function readSettingsSchema(contentDir) {
-  const file = path.join(contentDir, SETTINGS_SCHEMA);
+async function readPublishedSchema(contentDir, relPath, expectedId, { optional = false } = {}) {
+  const file = path.join(contentDir, relPath);
   let data;
   try {
     data = await readFile(file);
   } catch (error) {
-    throw new Error(`${SETTINGS_SCHEMA}: ${error.code === "ENOENT" ? "missing from the pinned content" : error.message}`);
+    if (optional && error.code === "ENOENT") return null;
+    throw new Error(`${relPath}: ${error.code === "ENOENT" ? "missing from the pinned content" : error.message}`);
   }
   let parsed;
   try {
     parsed = JSON.parse(data.toString("utf8"));
   } catch {
-    throw new Error(`${SETTINGS_SCHEMA}: not valid JSON`);
+    throw new Error(`${relPath}: not valid JSON`);
   }
-  if (!parsed || parsed.$id !== SETTINGS_SCHEMA_ID) {
-    throw new Error(`${SETTINGS_SCHEMA}: $id must be ${SETTINGS_SCHEMA_ID}`);
+  if (!parsed || parsed.$id !== expectedId) {
+    throw new Error(`${relPath}: $id must be ${expectedId}`);
   }
   return data;
 }
@@ -291,7 +294,8 @@ export async function build({ source, root = SITE_ROOT, out, summaryFile, introP
     : await cloneContent(root);
   try {
     const model = await discover(content.dir);
-    const settingsSchema = await readSettingsSchema(content.dir);
+    const settingsSchema = await readPublishedSchema(content.dir, SETTINGS_SCHEMA, SETTINGS_SCHEMA_ID);
+    const goalsSchema = await readPublishedSchema(content.dir, GOALS_SCHEMA, GOALS_SCHEMA_ID, { optional: true });
     const videos = await readVideoManifest(root);
     await validateVideoManifest(videos, ["/", ...model.pages.map((page) => page.url)], { root });
     const pagesByUrl = new Map(model.pages.map((page) => [page.url, page]));
@@ -416,6 +420,7 @@ export async function build({ source, root = SITE_ROOT, out, summaryFile, introP
     // Video encodes and posters live on R2.
     for (const [file, data] of assets) await write(`assets/${file}`, data);
     await write(SETTINGS_SCHEMA, settingsSchema);
+    if (goalsSchema) await write(GOALS_SCHEMA, goalsSchema);
     return { ...built, urls: model.pages.map((page) => page.url) };
   } finally {
     if (!source) await rm(content.dir, { recursive: true, force: true });

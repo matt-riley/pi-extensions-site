@@ -973,3 +973,30 @@ test("a missing or invalid settings schema fails before changing existing build 
   await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /\$id/);
   assert.deepEqual(await readFile(marker), before);
 });
+
+test("copies schemas/goals.schema.json byte-for-byte when present and validates its $id", async (t) => {
+  const f = await fixture(t);
+  const raw = JSON.stringify({
+    $id: "https://pi-extensions.mattriley.tools/schemas/goals.schema.json",
+    title: "pi-extensions project goals",
+  }) + "\n";
+  await write(f.source, "schemas/goals.schema.json", raw);
+  await build({ source: f.source, root: f.root, out: f.out });
+  const copied = await readFile(path.join(f.out, "schemas/goals.schema.json"), "utf8");
+  assert.equal(copied, raw);
+});
+
+test("fails the build if schemas/goals.schema.json is invalid JSON or has a wrong $id", async (t) => {
+  const f = await fixture(t);
+  await write(f.source, "schemas/goals.schema.json", "{not-json");
+  await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /not valid JSON/);
+
+  await write(f.source, "schemas/goals.schema.json", JSON.stringify({ $id: "https://example.com/wrong.json" }));
+  await assert.rejects(build({ source: f.source, root: f.root, out: f.out }), /\$id must be/);
+});
+
+test("allows builds before schemas/goals.schema.json lands in the pinned content commit", async (t) => {
+  const f = await fixture(t);
+  await build({ source: f.source, root: f.root, out: f.out });
+  await assert.rejects(readFile(path.join(f.out, "schemas/goals.schema.json"), "utf8"));
+});
